@@ -2,125 +2,56 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Analysis</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <style>
-    body {
-      font-family: Arial;
-      background: #f4f6fb;
-      color: #222;
-      padding: 20px;
-    }
-
-    .wrap {
-      max-width: 1000px;
-      margin: auto;
-    }
-
-    .panel {
-      background: white;
-      padding: 20px;
-      margin: 15px 0;
-      border: 1px solid #ddd;
-      border-radius: 5px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 15px;
-    }
-
-    button {
-      padding: 10px;
-      background: #315ce8;
-      color: white;
-      border: none;
-      cursor: pointer;
-    }
-
-    .metric strong {
-      display: block;
-      font-size: 28px;
-      margin-top: 10px;
-    }
-
-    .barrow {
-      display: grid;
-      grid-template-columns: 90px 1fr 80px;
-      gap: 10px;
-      margin: 12px 0;
-      align-items: center;
-    }
-
-    .track {
-      background: #ddd;
-      height: 12px;
-    }
-
-    .fill {
-      background: #4268ed;
-      height: 12px;
-    }
-
-    canvas {
-      width: 100%;
-    }
-
-    @media(max-width:600px) {
-      .grid { grid-template-columns: 1fr; }
-    }
-  </style>
+<title>Analysis</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:Arial;background:#eee;color:#222;padding:20px}
+main{max-width:950px;margin:auto}
+.box{background:white;padding:15px;margin:15px 0;border:1px solid #ccc}
+button{padding:9px;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.metric b{font-size:25px;display:block;margin-top:10px}
+.barrow{display:grid;grid-template-columns:85px 1fr 75px;gap:8px;margin:12px 0}
+.track{background:#ddd;height:12px}
+.fill{background:#4268ed;height:12px}
+canvas{width:100%}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+</style>
 </head>
-
 <body>
-<div class="wrap">
+<main>
+<h1>analysis</h1>
+<button onclick="location.href='index.html'">back</button>
 
-  <header>
-    <h1>Spending Analysis</h1>
-    <button onclick="location.href='index.html'">
-      Back
-    </button>
-  </header>
-
-  <div class="grid">
-
-    <div class="panel metric">
-      Next month prediction
-      <strong id="forecast">$0.00</strong>
-      <p id="forecastNote"></p>
-    </div>
-
-    <div class="panel metric">
-      Average monthly spending
-      <strong id="average">$0.00</strong>
-    </div>
-
-  </div>
-
-  <div class="panel">
-    <h2>Monthly spending</h2>
-    <canvas id="monthlyChart" width="900" height="250"></canvas>
-    <p id="chartNote"></p>
-  </div>
-
-  <div class="grid">
-
-    <div class="panel">
-      <h2>Categories</h2>
-      <div id="categories"></div>
-    </div>
-
-    <div class="panel">
-      <h2>Analysis</h2>
-      <ul id="insights"></ul>
-    </div>
-
-  </div>
-
+<div class="grid">
+<div class="box metric">
+Next month prediction
+<b id="forecast">$0.00</b>
+<p id="forecastNote"></p>
+</div>
+<div class="box metric">
+Monthly average
+<b id="average">$0.00</b>
+</div>
 </div>
 
+<div class="box">
+<h3>monthly spending</h3>
+<canvas id="monthlyChart" width="900" height="250"></canvas>
+<p id="chartNote"></p>
+</div>
+
+<div class="grid">
+<div class="box">
+<h3>categories</h3>
+<div id="categories"></div>
+</div>
+<div class="box">
+<h3>stuff i noticed</h3>
+<ul id="insights"></ul>
+</div>
+</div>
+</main>
 <script src="game.js"></script>
 </body>
 </html>
