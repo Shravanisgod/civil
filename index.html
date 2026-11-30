@@ -4,59 +4,97 @@
 <title>Expense Tracker</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-body{font-family:Arial;background:#f0f3f8;color:#222;margin:0}
-header{background:#0046be;color:white;padding:18px 20px}
-header h1{margin:0;font-size:26px}
-header p{margin:6px 0 0}
-main{max-width:950px;margin:auto;padding:0 20px 20px}
-.box{background:white;padding:15px;margin:15px 0;border:1px solid #ccd3e0;border-radius:6px}
-input,select,button{padding:9px;margin:4px 0;box-sizing:border-box;font-size:15px}
-input,select{width:100%;border:1px solid #aab4c8;border-radius:4px}
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f0f3f8;color:#222;margin:0;font-size:15px}
+header{background:#0046be;color:white;padding:16px 20px}
+.top{max-width:1000px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{margin:0;font-size:24px}
+header p{margin:4px 0 0;font-size:14px;opacity:.9}
+main{max-width:1000px;margin:auto;padding:0 20px 80px}
+.note{color:#777;font-size:13px;margin:14px 0 0}
+.box{background:white;padding:16px;margin:16px 0;border:1px solid #ccd3e0;border-radius:6px}
+h3{color:#0046be;margin:0 0 12px;font-size:18px}
+h4{color:#0046be;margin:0 0 6px}
+input,select,button{padding:9px 10px;font-size:15px;font-family:inherit}
+input,select{width:100%;border:1px solid #aab4c8;border-radius:4px;background:white}
+input:focus,select:focus{outline:2px solid #0046be;outline-offset:0;border-color:#0046be}
 button{cursor:pointer;background:#ffe000;color:#001e73;border:none;border-radius:4px;font-weight:bold}
 button:hover{background:#ffd000}
-form{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+button.ghost{background:white;color:#0046be;border:1px solid #0046be}
+button.ghost:hover{background:#e8eefc}
+header button.ghost{background:transparent;color:white;border-color:white}
+header button.ghost:hover{background:rgba(255,255,255,.15)}
+button.delete{background:none;color:#c8102e;font-weight:normal;text-decoration:underline;padding:4px}
+button.chip{background:#e8eefc;color:#0046be;border:1px solid #c5d3f5;border-radius:14px;padding:4px 12px;font-size:13px;font-weight:normal;margin:6px 6px 0 0}
+button.chip.on{background:#0046be;color:white;border-color:#0046be}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.tile{background:white;border:1px solid #ccd3e0;border-radius:6px;padding:12px 16px}
+.tile span{display:block;color:#666;font-size:13px}
+.tile b{display:block;font-size:24px;color:#0046be;margin-top:4px}
+
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .wide{grid-column:1/-1}
-.stats{display:flex;gap:20px;flex-wrap:wrap}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.f{display:block;font-size:13px;color:#555;font-weight:bold}
+.f input,.f select{margin-top:4px;font-weight:normal;color:#222}
+.itemrow{display:grid;grid-template-columns:1fr 120px 34px;gap:8px;margin-top:6px}
+.hint{color:#666;font-size:13px;margin:6px 0 0}
+.err{color:#c8102e;font-size:14px;margin-left:12px}
+.actions button{padding:11px 26px}
+
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .sumrow{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #e1e6ef}
-h3,h4{color:#0046be;margin:0 0 8px}
-.itemrow{display:grid;grid-template-columns:1fr 110px 36px;gap:8px}
-.hint{color:#666;font-size:13px;margin-left:10px}
-.exp{border:1px solid #e1e6ef;border-radius:6px;padding:12px;margin:10px 0}
-.exphead{display:flex;gap:10px;align-items:flex-start}
-.num{color:#0046be;font-weight:bold;min-width:28px}
-.expmain{flex:1}
-.store{font-weight:bold;font-size:17px}
-.meta{color:#666;font-size:13px;margin-top:4px}
-.tag{background:#e8eefc;color:#0046be;border-radius:10px;padding:2px 8px;margin-left:6px;font-size:12px}
-.expright{text-align:right}
-.expamt{font-size:18px;display:block}
-.items{margin:8px 0 0 38px;font-size:14px}
-.itemline{display:flex;justify-content:space-between;padding:4px 0;border-top:1px dotted #d5dbe8}
-button.delete{background:none;color:#c8102e;font-weight:normal;text-decoration:underline}
-@media(max-width:550px){form,.grid2{grid-template-columns:1fr}.items{margin-left:0}}
+.sheet{max-height:560px;overflow:auto;border:1px solid #ccd3e0;border-radius:4px;margin-top:16px}
+table{width:100%;border-collapse:collapse;min-width:760px;font-size:14px}
+th{position:sticky;top:0;background:#0046be;color:white;text-align:left;padding:9px 10px;white-space:nowrap;border-right:1px solid #2f63c9}
+td{padding:8px 10px;border:1px solid #e1e6ef;vertical-align:top}
+tbody tr:nth-child(even){background:#f7f9fd}
+tbody tr:hover{background:#eaf1ff}
+td.idx{color:#0046be;font-weight:bold}
+td.nowrap{white-space:nowrap}
+td.store{font-weight:bold}
+td.money,th.money{text-align:right;white-space:nowrap;font-weight:bold;font-variant-numeric:tabular-nums}
+.itemline{display:flex;justify-content:space-between;gap:16px;padding:1px 0}
+.itemline span:last-child{color:#555;font-variant-numeric:tabular-nums}
+tfoot td{position:sticky;bottom:0;background:#e8eefc;font-weight:bold;border-top:2px solid #0046be}
+#emptyMsg{color:#666;margin:16px 0 0}
+
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#001e73;color:white;padding:10px 16px;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.3);z-index:10;max-width:90%}
+#toast[hidden]{display:none}
+#toast button{margin-left:8px;padding:4px 12px}
+
+@media(max-width:600px){
+ form,.filters,.grid2{grid-template-columns:1fr}
+ .stats{grid-template-columns:1fr}
+ .tile b{font-size:20px}
+}
 </style>
 </head>
 <body>
 <header>
+<div class="top">
+<div>
 <h1>Expense Tracker</h1>
 <p>Track all of your expenses and see how you spend your money</p>
+</div>
+<button class="ghost" onclick="location.href='analysis.html'">Analysis page</button>
+</div>
 </header>
 <main>
-<p>For appa to prove that i can actually code and am not stupid</p>
+<p class="note">For appa to prove that i can actually code and am not stupid</p>
 
-<button onclick="location.href='analysis.html'">analysis page</button>
-
-<div class="box stats">
-<div>Total spent: <b id="totalSpent">$0.00</b></div>
-<div><span id="monthLabel">This month spent:</span> <b id="monthSpent">$0.00</b></div>
-<div>Entries: <b id="expenseCount">0</b></div>
+<div class="stats">
+<div class="tile"><span>Total spent</span><b id="totalSpent">$0.00</b></div>
+<div class="tile"><span id="monthLabel">This month spent</span><b id="monthSpent">$0.00</b></div>
+<div class="tile"><span>Entries</span><b id="expenseCount">0</b></div>
 </div>
 
 <div class="box">
-<h3>Add Expense</h3>
+<h3>Add expense</h3>
 <form id="expenseForm">
-<input id="date" type="date" required>
+<label class="f">Date<input id="date" type="date" required></label>
+<label class="f">Category
 <select id="category">
 <option>Groceries</option>
 <option>Supercenter</option>
@@ -66,6 +104,7 @@ button.delete{background:none;color:#c8102e;font-weight:normal;text-decoration:u
 <option>Transportation</option>
 <option>Bills</option>
 <option>Shopping</option>
+<option>Electronics</option>
 <option>Entertainment</option>
 <option>Health</option>
 <option>Education</option>
@@ -73,42 +112,55 @@ button.delete{background:none;color:#c8102e;font-weight:normal;text-decoration:u
 <option>Clothing</option>
 <option>Misc</option>
 </select>
-<input id="store" placeholder="Store (like Walmart)" required>
-<input id="payment" list="payList" autocomplete="off" placeholder="Paid with (type your own)" required>
-<datalist id="payList"></datalist>
-<div class="wide">
-<b>What you bought</b>
-<div id="itemRows"></div>
-<button type="button" id="addItem">+ Add item</button><span id="itemsSum" class="hint"></span>
+</label>
+<label class="f">Store<input id="store" placeholder="Like Walmart" required autocomplete="off"></label>
+<div>
+<label class="f">Paid with<input id="payment" placeholder="Type it, like Cash, Card or Venmo" required autocomplete="off"></label>
+<div id="payChips"></div>
 </div>
-<label class="wide"><b>Total on the bill</b><input id="amount" type="number" min="0.01" step="0.01" placeholder="Total spent" required></label>
-<button class="wide">Add</button>
+<div class="wide">
+<div class="f">What you bought</div>
+<div id="itemRows"></div>
+</div>
+<div class="wide">
+<label class="f">Total on the bill (optional)<input id="amount" type="number" min="0.01" step="0.01" placeholder="Leave blank to add up the items"></label>
+<p class="hint" id="itemsSum"></p>
+</div>
+<div class="wide actions"><button>Add expense</button><span id="formMsg" class="err"></span></div>
 </form>
 </div>
 
 <div class="box">
 <h3>Expenses</h3>
-<div class="grid2">
-<label>Month<select id="viewMonth"></select></label>
-<label>Paid with<select id="viewPay"></select></label>
+<div class="filters">
+<label class="f">Month<select id="viewMonth"></select></label>
+<label class="f">Paid with<select id="viewPay"></select></label>
 </div>
 <p><b id="viewTotal"></b></p>
 <div class="grid2">
 <div><h4>By category</h4><div id="catSummary"></div></div>
 <div><h4>By payment</h4><div id="paySummary"></div></div>
 </div>
-<div id="expenseList" style="margin-top:15px"></div>
+<p id="emptyMsg">No expenses here yet.</p>
+<div class="sheet" id="sheet">
+<table>
+<thead><tr><th>#</th><th>Date</th><th>Store</th><th>Items</th><th>Category</th><th>Paid with</th><th class="money">Total</th><th></th></tr></thead>
+<tbody id="expenseRows"></tbody>
+<tfoot><tr><td colspan="6">Total of what's shown</td><td class="money" id="shownTotal"></td><td></td></tr></tfoot>
+</table>
+</div>
 </div>
 
 <div class="box">
 <h3>Backup</h3>
-<p>Your expenses are saved in this browser. Download a backup so you never lose them.</p>
-<button id="exportBtn">Download backup</button>
-<button id="importBtn">Load backup</button>
-<button id="clearAll">Clear Everything</button>
+<p class="hint">Your expenses are saved in this browser. Download a backup so you never lose them.</p>
+<button class="ghost" id="exportBtn">Download backup</button>
+<button class="ghost" id="importBtn">Load backup</button>
+<button class="delete" id="clearAll">Clear everything</button>
 <input id="importFile" type="file" accept=".json,application/json" hidden>
 </div>
 </main>
+<div id="toast" hidden></div>
 <script src="game.js"></script>
 </body>
 </html>
