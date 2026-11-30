@@ -1,43 +1,49 @@
-
 <!DOCTYPE html>
 <html>
 <head>
 <title>Expense Tracker</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-body{font-family:Arial;background:#eee;color:#222;padding:20px}
-main{max-width:950px;margin:auto}
-.box{background:white;padding:15px;margin:15px 0;border:1px solid #ccc}
-input,select,button{padding:9px;margin:4px 0;box-sizing:border-box}
-input,select{width:100%}
-button{cursor:pointer;background:#ddd;border:1px solid #aaa}
+body{font-family:Arial;background:#f0f3f8;color:#222;margin:0}
+header{background:#0046be;color:white;padding:18px 20px}
+header h1{margin:0;font-size:26px}
+header p{margin:6px 0 0}
+main{max-width:950px;margin:auto;padding:0 20px 20px}
+.box{background:white;padding:15px;margin:15px 0;border:1px solid #ccd3e0;border-radius:6px}
+input,select,button{padding:9px;margin:4px 0;box-sizing:border-box;font-size:15px}
+input,select{width:100%;border:1px solid #aab4c8;border-radius:4px}
+button{cursor:pointer;background:#ffe000;color:#001e73;border:none;border-radius:4px;font-weight:bold}
+button:hover{background:#ffd000}
 form{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.wide{grid-column:1/-1}
 .stats{display:flex;gap:20px;flex-wrap:wrap}
 table{width:100%;border-collapse:collapse}
-td,th{padding:9px;border-bottom:1px solid #ddd;text-align:left}
-.delete{color:red}
+td,th{padding:9px;border-bottom:1px solid #e1e6ef;text-align:left}
+th{color:#0046be}
+button.delete{background:none;color:#c8102e;font-weight:normal;text-decoration:underline}
 @media(max-width:550px){form{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<main>
+<header>
 <h1>Expense Tracker</h1>
-<p>Track all of your expenses and how you spend your money</p>
+<p>Track all of your expenses and see how you spend your money</p>
+</header>
+<main>
 <p>For appa to prove that i can actually code and am not stupid</p>
 
 <button onclick="location.href='analysis.html'">analysis page</button>
 
 <div class="box stats">
 <div>Total spent: <b id="totalSpent">$0.00</b></div>
-<div>This month: <b id="monthSpent">$0.00</b></div>
+<div><span id="monthLabel">This month spent:</span> <b id="monthSpent">$0.00</b></div>
 <div>Entries: <b id="expenseCount">0</b></div>
 </div>
 
 <div class="box">
-<h3>Add Expenses</h3>
+<h3>Add Expense</h3>
 <form id="expenseForm">
-<input id="description" placeholder="Exact Object that you purvhased" required>
-<input id="amount" type="number" min="0.01" step="0.01" placeholder="Money Spent" required>
+<input id="date" type="date" required>
 <select id="category">
 <option>Groceries</option>
 <option>Gas</option>
@@ -52,8 +58,10 @@ td,th{padding:9px;border-bottom:1px solid #ddd;text-align:left}
 <option>Clothing</option>
 <option>Misc</option>
 </select>
-<input id="date" type="date" required>
-<button>Add</button>
+<input id="itemName" placeholder="Name of the product" required>
+<input id="amount" type="number" min="0.01" step="0.01" placeholder="Money spent" required>
+<input id="itemDesc" class="wide" placeholder="Description (optional)">
+<button class="wide">Add</button>
 </form>
 </div>
 
@@ -62,7 +70,7 @@ td,th{padding:9px;border-bottom:1px solid #ddd;text-align:left}
 <button id="clearAll">Clear Everything</button>
 <div style="overflow-x:auto">
 <table>
-<thead><tr><th>Date</th><th>Description</th><th>Category</th><th>Amount</th><th></th></tr></thead>
+<thead><tr><th>#</th><th>Date</th><th>Name</th><th>Description</th><th>Category</th><th>Amount</th><th></th></tr></thead>
 <tbody id="expenseRows"></tbody>
 </table>
 </div>
