@@ -29,12 +29,12 @@ function startTracker(){
   let item={
    id:Date.now()+Math.random(),
    name:el("itemName").value.trim(),
-   description:el("itemDesc").value.trim(),   // optional
+   description:el("itemDesc").value.trim(),
    amount:Number(el("amount").value),
    category:el("category").value,
    date:el("date").value
   };
-  if(!item.name||item.amount<=0)return;
+  if(!item.name||!item.description||item.amount<=0)return;
   let x=get();x.push(item);save(x);
   form.reset();el("date").value=today();renderTracker();
  };
