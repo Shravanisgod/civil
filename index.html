@@ -20,11 +20,21 @@ form{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:15px}
 .sumrow{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #e1e6ef}
 h3,h4{color:#0046be;margin:0 0 8px}
-table{width:100%;border-collapse:collapse}
-td,th{padding:9px;border-bottom:1px solid #e1e6ef;text-align:left}
-th{color:#0046be}
+.itemrow{display:grid;grid-template-columns:1fr 110px 36px;gap:8px}
+.hint{color:#666;font-size:13px;margin-left:10px}
+.exp{border:1px solid #e1e6ef;border-radius:6px;padding:12px;margin:10px 0}
+.exphead{display:flex;gap:10px;align-items:flex-start}
+.num{color:#0046be;font-weight:bold;min-width:28px}
+.expmain{flex:1}
+.store{font-weight:bold;font-size:17px}
+.meta{color:#666;font-size:13px;margin-top:4px}
+.tag{background:#e8eefc;color:#0046be;border-radius:10px;padding:2px 8px;margin-left:6px;font-size:12px}
+.expright{text-align:right}
+.expamt{font-size:18px;display:block}
+.items{margin:8px 0 0 38px;font-size:14px}
+.itemline{display:flex;justify-content:space-between;padding:4px 0;border-top:1px dotted #d5dbe8}
 button.delete{background:none;color:#c8102e;font-weight:normal;text-decoration:underline}
-@media(max-width:550px){form,.grid2{grid-template-columns:1fr}}
+@media(max-width:550px){form,.grid2{grid-template-columns:1fr}.items{margin-left:0}}
 </style>
 </head>
 <body>
@@ -63,11 +73,15 @@ button.delete{background:none;color:#c8102e;font-weight:normal;text-decoration:u
 <option>Clothing</option>
 <option>Misc</option>
 </select>
-<input id="itemName" placeholder="Name of the product" required>
-<input id="amount" type="number" min="0.01" step="0.01" placeholder="Money spent" required>
-<select id="payment"></select>
-<input id="customPay" placeholder="Type how you paid (like Venmo)" hidden>
-<input id="itemDesc" class="wide" placeholder="Description" required>
+<input id="store" placeholder="Store (like Walmart)" required>
+<input id="payment" list="payList" autocomplete="off" placeholder="Paid with (type your own)" required>
+<datalist id="payList"></datalist>
+<div class="wide">
+<b>What you bought</b>
+<div id="itemRows"></div>
+<button type="button" id="addItem">+ Add item</button><span id="itemsSum" class="hint"></span>
+</div>
+<label class="wide"><b>Total on the bill</b><input id="amount" type="number" min="0.01" step="0.01" placeholder="Total spent" required></label>
 <button class="wide">Add</button>
 </form>
 </div>
@@ -83,12 +97,7 @@ button.delete{background:none;color:#c8102e;font-weight:normal;text-decoration:u
 <div><h4>By category</h4><div id="catSummary"></div></div>
 <div><h4>By payment</h4><div id="paySummary"></div></div>
 </div>
-<div style="overflow-x:auto;margin-top:15px">
-<table>
-<thead><tr><th>#</th><th>Date</th><th>Name</th><th>Description</th><th>Category</th><th>Paid with</th><th>Amount</th><th></th></tr></thead>
-<tbody id="expenseRows"></tbody>
-</table>
-</div>
+<div id="expenseList" style="margin-top:15px"></div>
 </div>
 
 <div class="box">
