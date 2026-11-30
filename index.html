@@ -17,11 +17,14 @@ button:hover{background:#ffd000}
 form{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .wide{grid-column:1/-1}
 .stats{display:flex;gap:20px;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.sumrow{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #e1e6ef}
+h3,h4{color:#0046be;margin:0 0 8px}
 table{width:100%;border-collapse:collapse}
 td,th{padding:9px;border-bottom:1px solid #e1e6ef;text-align:left}
 th{color:#0046be}
 button.delete{background:none;color:#c8102e;font-weight:normal;text-decoration:underline}
-@media(max-width:550px){form{grid-template-columns:1fr}}
+@media(max-width:550px){form,.grid2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -60,8 +63,10 @@ button.delete{background:none;color:#c8102e;font-weight:normal;text-decoration:u
 <option>Clothing</option>
 <option>Misc</option>
 </select>
-<input id="itemName" placeholder="Expense Name" required>
+<input id="itemName" placeholder="Name of the product" required>
 <input id="amount" type="number" min="0.01" step="0.01" placeholder="Money spent" required>
+<select id="payment"></select>
+<input id="customPay" placeholder="Type how you paid (like Venmo)" hidden>
 <input id="itemDesc" class="wide" placeholder="Description" required>
 <button class="wide">Add</button>
 </form>
@@ -69,13 +74,30 @@ button.delete{background:none;color:#c8102e;font-weight:normal;text-decoration:u
 
 <div class="box">
 <h3>Expenses</h3>
-<button id="clearAll">Clear Everything</button>
-<div style="overflow-x:auto">
+<div class="grid2">
+<label>Month<select id="viewMonth"></select></label>
+<label>Paid with<select id="viewPay"></select></label>
+</div>
+<p><b id="viewTotal"></b></p>
+<div class="grid2">
+<div><h4>By category</h4><div id="catSummary"></div></div>
+<div><h4>By payment</h4><div id="paySummary"></div></div>
+</div>
+<div style="overflow-x:auto;margin-top:15px">
 <table>
-<thead><tr><th>#</th><th>Date</th><th>Name</th><th>Description</th><th>Category</th><th>Amount</th><th></th></tr></thead>
+<thead><tr><th>#</th><th>Date</th><th>Name</th><th>Description</th><th>Category</th><th>Paid with</th><th>Amount</th><th></th></tr></thead>
 <tbody id="expenseRows"></tbody>
 </table>
 </div>
+</div>
+
+<div class="box">
+<h3>Backup</h3>
+<p>Your expenses are saved in this browser. Download a backup so you never lose them.</p>
+<button id="exportBtn">Download backup</button>
+<button id="importBtn">Load backup</button>
+<button id="clearAll">Clear Everything</button>
+<input id="importFile" type="file" accept=".json,application/json" hidden>
 </div>
 </main>
 <script src="game.js"></script>
