@@ -34,22 +34,55 @@ const cleanPay=s=>{
 };
 
 /* ---------- main page ---------- */
-let viewMonth=today().slice(0,7);   // which month the list shows ("all" = everything)
-let viewPay="all";                  // which payment type the list shows
+let viewMonth=today().slice(0,7);   // which month the table shows ("all" = everything)
+let viewPay="all";                  // which payment type the table shows
+let toastTimer;
+
+// small message at the bottom of the screen, with an optional Undo button
+function toast(text,undo){
+ let t=el("toast");t.innerHTML="";
+ t.appendChild(document.createTextNode(text+" "));
+ if(undo){
+  let b=document.createElement("button");b.textContent="Undo";
+  b.onclick=()=>{undo();t.hidden=true};
+  t.appendChild(b);
+ }
+ t.hidden=false;clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>{t.hidden=true},6000);
+}
 
 function startTracker(){
  let form=el("expenseForm");
  if(!form)return;
- el("monthLabel").textContent=monthName(new Date())+" spent:";
+ el("monthLabel").textContent=monthName(new Date())+" spent";
  el("date").value=today();
  resetItems();fillPayments();
- el("addItem").onclick=()=>addItemRow(false);
- el("itemRows").oninput=updateSum;
+ let last=get().sort((a,b)=>b.id-a.id)[0];            // start with the payment you used last
+ if(last&&last.payment!=="Not set")el("payment").value=last.payment;
+ markChips();
+
+ // the item list: a new empty row appears by itself once the last row is filled in
+ el("itemRows").oninput=()=>{ensureSpare();updateSum()};
+ el("itemRows").onkeydown=e=>{
+  if(e.key!=="Enter"||e.target.tagName!=="INPUT")return;
+  e.preventDefault();
+  let row=e.target.closest(".itemrow");
+  if(e.target.classList.contains("iname")){row.querySelector(".iprice").focus();return}
+  let next=row.nextElementSibling;                      // Enter on a price -> next product, or the total box
+  if(next)next.querySelector(".iname").focus();else el("amount").focus();
+ };
+ el("amount").oninput=updateSum;
+ el("payment").oninput=markChips;
+ el("store").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();el("payment").focus()}};
+ el("payment").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();document.querySelector("#itemRows .iname").focus()}};
+ form.oninput=()=>{el("formMsg").textContent=""};
+
  el("viewMonth").onchange=()=>{viewMonth=el("viewMonth").value;renderTracker()};
  el("viewPay").onchange=()=>{viewPay=el("viewPay").value;renderTracker()};
 
  form.onsubmit=e=>{
   e.preventDefault();
+  let msg=t=>{el("formMsg").textContent=t};
   // every product needs a price. empty extra rows are ignored
   let items=[],bad=false;
   document.querySelectorAll("#itemRows .itemrow").forEach(r=>{
@@ -58,21 +91,33 @@ function startTracker(){
    if(!n||p===""||Number(p)<0){bad=true;return}
    items.push({name:n,price:Number(p)});
   });
-  if(bad||!items.length){alert("Add at least one product, and give every product a price.");return}
+  if(bad){msg("Every product needs a price, and every price needs a product.");return}
+  if(!items.length){msg("Add at least one product with its price.");return}
+
+  // bill total is optional: if you leave it blank, the items are added up for you
+  let sum=Math.round(items.reduce((s,i)=>s+i.price,0)*100)/100;
+  let typed=el("amount").value;
   let item={
    id:Date.now()+Math.random(),
    store:el("store").value.trim(),
    items:items,
-   amount:Number(el("amount").value),    // the total from your bill (tax is already in it)
+   amount:typed===""?sum:Number(typed),
    category:el("category").value,
    payment:cleanPay(el("payment").value),
    date:el("date").value
   };
-  if(!item.store||!item.payment||item.amount<=0)return;
+  if(!item.store){msg("Type the store name.");return}
+  if(!item.payment){msg("Type how you paid.");return}
+  if(!(item.amount>0)){msg("The total has to be more than $0.");return}
+
   let x=get();x.push(item);save(x);
-  form.reset();el("date").value=today();resetItems();
-  viewMonth=item.date.slice(0,7);viewPay="all";   // jump to the month you just added to
+  form.reset();                                          // keep the category + payment for the next one
+  el("date").value=today();el("category").value=item.category;el("payment").value=item.payment;
+  resetItems();
+  viewMonth=item.date.slice(0,7);viewPay="all";          // jump to the month you just added to
   fillPayments();renderTracker();
+  toast("Added "+item.store+" for "+money(item.amount)+".");
+  el("store").focus();
  };
 
  el("clearAll").onclick=()=>{
@@ -99,50 +144,64 @@ function startTracker(){
      }
     });
     save(x);fillPayments();renderTracker();
-    alert("Added "+added+" expense"+(added===1?"":"s")+" from the backup.");
-   }catch(err){alert("That file doesn't look like a backup from this tracker.")}
+    toast("Added "+added+" expense"+(added===1?"":"s")+" from the backup.");
+   }catch(err){toast("That file doesn't look like a backup from this tracker.")}
   };
   r.readAsText(f);e.target.value="";
  };
  renderTracker();
 }
 
-// the item list in the form (product + price rows)
+/* the item list in the form (product + price rows) */
 function resetItems(){
  el("itemRows").innerHTML="";
- addItemRow(true);updateSum();
+ addItemRow();updateSum();
 }
-function addItemRow(first){
+function addItemRow(){
  let row=document.createElement("div");row.className="itemrow";
  let n=document.createElement("input");n.className="iname";n.placeholder="Product";
  let p=document.createElement("input");p.className="iprice";p.type="number";p.min="0";p.step="0.01";p.placeholder="Price";
- n.required=p.required=first;   // the first row is required, extra rows are optional
- row.append(n,p);
- if(first)row.appendChild(document.createElement("span"));
- else{
-  let x=document.createElement("button");x.type="button";x.className="delete";x.textContent="✕";
-  x.onclick=()=>{row.remove();updateSum()};
-  row.appendChild(x);n.focus();
- }
+ let x=document.createElement("button");x.type="button";x.className="delete";x.textContent="✕";x.title="Remove";x.tabIndex=-1;
+ x.onclick=()=>{
+  row.remove();
+  if(!document.querySelector("#itemRows .itemrow"))addItemRow();
+  ensureSpare();updateSum();
+ };
+ row.append(n,p,x);
  el("itemRows").appendChild(row);
+}
+// when the last row has a product and a price, drop down a fresh empty row
+function ensureSpare(){
+ let rows=document.querySelectorAll("#itemRows .itemrow"),last=rows[rows.length-1];
+ if(!last||(last.querySelector(".iname").value.trim()&&last.querySelector(".iprice").value!==""))addItemRow();
 }
 function updateSum(){
  let s=0;
  document.querySelectorAll("#itemRows .iprice").forEach(p=>s+=Number(p.value)||0);
- el("itemsSum").textContent="Items add up to "+money(s);
+ el("itemsSum").textContent=el("amount").value===""?"Leave this blank and I'll use the items total: "+money(s):"Items add up to "+money(s)+". Your bill total is used instead.";
 }
 
-// "Paid with" suggestions = every payment you've used before
+/* "Paid with" quick buttons = every payment you've used before (most used first) */
 function fillPayments(){
- let dl=el("payList");dl.innerHTML="";
- [...new Set(get().map(a=>a.payment))].filter(p=>p!=="Not set").forEach(p=>{
-  let o=document.createElement("option");o.value=p;dl.appendChild(o);
+ let box=el("payChips"),count={};
+ box.innerHTML="";
+ get().forEach(a=>{if(a.payment!=="Not set")count[a.payment]=(count[a.payment]||0)+1});
+ Object.keys(count).sort((a,b)=>count[b]-count[a]).forEach(p=>{
+  let b=document.createElement("button");b.type="button";b.className="chip";b.textContent=p;
+  b.onclick=()=>{el("payment").value=p;markChips();document.querySelector("#itemRows .iname").focus()};
+  box.appendChild(b);
  });
+ markChips();
+}
+function markChips(){
+ let v=el("payment").value.trim().toLowerCase();
+ document.querySelectorAll("#payChips .chip").forEach(c=>c.classList.toggle("on",c.textContent.toLowerCase()===v));
 }
 
+/* the expenses table */
 function renderTracker(){
- let all=get(),list=el("expenseList");
- if(!list)return;
+ let all=get(),rows=el("expenseRows");
+ if(!rows)return;
 
  // month dropdown (every month that has expenses + this month)
  let keys=[...new Set(all.map(a=>a.date.slice(0,7)).concat(today().slice(0,7)))].sort().reverse();
@@ -162,29 +221,38 @@ function renderTracker(){
  if(viewPay!=="all"&&!pays.includes(viewPay))viewPay="all";
  ps.value=viewPay;
 
- // one card per expense: store, date + tags, total, then the products with prices
+ // spreadsheet rows: # | date | store | items (with prices) | category | paid with | total
  let x=mx.filter(a=>viewPay==="all"||a.payment===viewPay);
- list.innerHTML="";
- if(!x.length)list.textContent="No expenses here yet.";
- let make=(tag,cls,text)=>{let e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
+ rows.innerHTML="";
+ el("emptyMsg").hidden=x.length>0;
+ el("sheet").hidden=x.length===0;
  x.sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).forEach((a,i)=>{
-  let card=make("div","exp"),head=make("div","exphead"),main=make("div","expmain"),right=make("div","expright");
-  let meta=make("div","meta",niceDate(a.date));
-  meta.appendChild(make("span","tag",a.category));
-  if(a.payment!=="Not set")meta.appendChild(make("span","tag",a.payment));
-  main.append(make("div","store",a.store),meta);
-  let del=make("button","delete","delete");
-  del.onclick=()=>{save(get().filter(z=>z.id!==a.id));fillPayments();renderTracker()};
-  right.append(make("b","expamt",money(a.amount)),del);
-  head.append(make("span","num",(i+1)+")"),main,right);
-  let items=make("div","items");
-  a.items.forEach(it=>{
-   let line=make("div","itemline");
-   line.append(make("span",null,it.name||"(item)"),make("span",null,money(it.price)));
-   items.appendChild(line);
+  let tr=document.createElement("tr");
+  let cell=(text,cls)=>{let td=document.createElement("td");td.textContent=text;if(cls)td.className=cls;tr.appendChild(td);return td};
+  cell((i+1)+")","idx");
+  cell(niceDate(a.date),"nowrap");
+  cell(a.store,"store");
+  let it=document.createElement("td");
+  a.items.forEach(m=>{
+   let line=document.createElement("div");line.className="itemline";
+   let nm=document.createElement("span");nm.textContent=m.name||"(item)";
+   let pr=document.createElement("span");pr.textContent=money(m.price);
+   line.append(nm,pr);it.appendChild(line);
   });
-  card.append(head,items);list.appendChild(card);
+  tr.appendChild(it);
+  cell(a.category);
+  cell(a.payment==="Not set"?"—":a.payment);
+  cell(money(a.amount),"money");
+  let td=document.createElement("td"),b=document.createElement("button");
+  b.textContent="delete";b.className="delete";
+  b.onclick=()=>{
+   let gone=get().find(z=>z.id===a.id);
+   save(get().filter(z=>z.id!==a.id));fillPayments();renderTracker();
+   toast("Deleted "+a.store+".",()=>{save(get().concat(gone));fillPayments();renderTracker()});
+  };
+  td.appendChild(b);tr.appendChild(td);rows.appendChild(tr);
  });
+ el("shownTotal").textContent=money(x.reduce((s,a)=>s+a.amount,0));
 
  el("totalSpent").textContent=money(all.reduce((s,a)=>s+a.amount,0));
  el("monthSpent").textContent=money(all.filter(a=>a.date.startsWith(today().slice(0,7))).reduce((s,a)=>s+a.amount,0));
