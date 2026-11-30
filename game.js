@@ -5,59 +5,78 @@ const el=id=>document.getElementById(id);
 const today=()=>{let d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};
 const monthName=d=>d.toLocaleString("en-US",{month:"long"});
 const monthLabel=key=>{let p=key.split("-");return new Date(+p[0],+p[1]-1,1).toLocaleString("en-US",{month:"long",year:"numeric"})};
+const niceDate=s=>{let p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})};
 const isOneTime=a=>a.category.toLowerCase()==="one-time";
-const cleanPay=s=>{let t=s.trim();return t.toLowerCase()==="cash"?"Cash":t.toLowerCase()==="card"?"Card":t};
 
-// loads saved expenses. old entries get a name (from their old description) and "Not set" for payment
+// makes every expense look the same. old entries had a "name" (the product), so it becomes one item and the store is "Not set"
+const norm=a=>({
+ id:a.id??Date.now()+Math.random(),
+ store:a.store!==undefined?String(a.store):"Not set",
+ items:Array.isArray(a.items)?a.items.map(i=>({name:String(i.name||""),price:Number(i.price)||0})):[{name:String(a.name||"")+(a.description?" - "+a.description:""),price:a.amount}],
+ amount:a.amount,
+ category:a.category,
+ payment:a.payment||"Not set",
+ date:a.date
+});
 const get=()=>{
  try{
   let list=JSON.parse(localStorage.getItem(KEY)||"[]");
   if(!Array.isArray(list))return [];
-  return list.map(a=>{
-   if(a.name===undefined){a.name=a.description||"";a.description=""}
-   if(!a.payment)a.payment="Not set";
-   return a;
-  });
+  return list.filter(a=>a&&typeof a.amount==="number"&&typeof a.date==="string"&&typeof a.category==="string").map(norm);
  }catch(e){return []}
 };
 const save=x=>localStorage.setItem(KEY,JSON.stringify(x));
 
+// if you type a payment you already used (like "venmo" vs "Venmo"), it reuses the saved spelling
+const cleanPay=s=>{
+ let t=s.trim().replace(/\s+/g," "),old=get().find(a=>a.payment.toLowerCase()===t.toLowerCase());
+ return old?old.payment:t;
+};
+
 /* ---------- main page ---------- */
-let viewMonth=today().slice(0,7);   // which month the table shows ("all" = everything)
-let viewPay="all";                  // which payment type the table shows
+let viewMonth=today().slice(0,7);   // which month the list shows ("all" = everything)
+let viewPay="all";                  // which payment type the list shows
 
 function startTracker(){
  let form=el("expenseForm");
  if(!form)return;
  el("monthLabel").textContent=monthName(new Date())+" spent:";
  el("date").value=today();
- fillPayments("Cash");
- el("payment").onchange=showCustom;
+ resetItems();fillPayments();
+ el("addItem").onclick=()=>addItemRow(false);
+ el("itemRows").oninput=updateSum;
  el("viewMonth").onchange=()=>{viewMonth=el("viewMonth").value;renderTracker()};
  el("viewPay").onchange=()=>{viewPay=el("viewPay").value;renderTracker()};
 
  form.onsubmit=e=>{
   e.preventDefault();
-  let pay=el("payment").value;
-  if(pay==="__custom")pay=cleanPay(el("customPay").value);
+  // every product needs a price. empty extra rows are ignored
+  let items=[],bad=false;
+  document.querySelectorAll("#itemRows .itemrow").forEach(r=>{
+   let n=r.querySelector(".iname").value.trim(),p=r.querySelector(".iprice").value;
+   if(!n&&p==="")return;
+   if(!n||p===""||Number(p)<0){bad=true;return}
+   items.push({name:n,price:Number(p)});
+  });
+  if(bad||!items.length){alert("Add at least one product, and give every product a price.");return}
   let item={
    id:Date.now()+Math.random(),
-   name:el("itemName").value.trim(),
-   description:el("itemDesc").value.trim(),
-   amount:Number(el("amount").value),
+   store:el("store").value.trim(),
+   items:items,
+   amount:Number(el("amount").value),    // the total from your bill (tax is already in it)
    category:el("category").value,
-   payment:pay,
+   payment:cleanPay(el("payment").value),
    date:el("date").value
   };
-  if(!item.name||!item.description||!item.payment||item.amount<=0)return;
+  if(!item.store||!item.payment||item.amount<=0)return;
   let x=get();x.push(item);save(x);
-  form.reset();el("date").value=today();
+  form.reset();el("date").value=today();resetItems();
   viewMonth=item.date.slice(0,7);viewPay="all";   // jump to the month you just added to
-  fillPayments(item.payment);showCustom();renderTracker();
+  fillPayments();renderTracker();
  };
 
  el("clearAll").onclick=()=>{
-  if(confirm("Delete everything?")){save([]);fillPayments("Cash");renderTracker()}
+  if(confirm("Delete everything?")){save([]);fillPayments();renderTracker()}
  };
 
  // backup: download everything as a file, or load a backup file back in
@@ -76,11 +95,10 @@ function startTracker(){
     if(!Array.isArray(list))throw 0;
     list.forEach(a=>{
      if(a&&typeof a.amount==="number"&&a.amount>0&&typeof a.date==="string"&&typeof a.category==="string"&&!ids.has(a.id)){
-      x.push({id:a.id??Date.now()+Math.random(),name:String(a.name||""),description:String(a.description||""),amount:a.amount,category:a.category,payment:String(a.payment||"Not set"),date:a.date});
-      added++;
+      x.push(norm(a));added++;
      }
     });
-    save(x);fillPayments(el("payment").value);renderTracker();
+    save(x);fillPayments();renderTracker();
     alert("Added "+added+" expense"+(added===1?"":"s")+" from the backup.");
    }catch(err){alert("That file doesn't look like a backup from this tracker.")}
   };
@@ -89,25 +107,42 @@ function startTracker(){
  renderTracker();
 }
 
-// payment dropdown: Cash, Card, any custom ones you used before, and "Other"
-function fillPayments(selected){
- let sel=el("payment");
- let extras=[...new Set(get().map(a=>a.payment))].filter(p=>!["Cash","Card","Not set"].includes(p));
- sel.innerHTML="";
- ["Cash","Card"].concat(extras).forEach(p=>sel.add(new Option(p,p)));
- sel.add(new Option("Other (type your own)","__custom"));
- sel.value=selected||"Cash";
- if(sel.selectedIndex<0)sel.value="Cash";
- showCustom();
+// the item list in the form (product + price rows)
+function resetItems(){
+ el("itemRows").innerHTML="";
+ addItemRow(true);updateSum();
 }
-function showCustom(){
- let c=el("customPay"),on=el("payment").value==="__custom";
- c.hidden=!on;c.required=on;if(!on)c.value="";
+function addItemRow(first){
+ let row=document.createElement("div");row.className="itemrow";
+ let n=document.createElement("input");n.className="iname";n.placeholder="Product";
+ let p=document.createElement("input");p.className="iprice";p.type="number";p.min="0";p.step="0.01";p.placeholder="Price";
+ n.required=p.required=first;   // the first row is required, extra rows are optional
+ row.append(n,p);
+ if(first)row.appendChild(document.createElement("span"));
+ else{
+  let x=document.createElement("button");x.type="button";x.className="delete";x.textContent="✕";
+  x.onclick=()=>{row.remove();updateSum()};
+  row.appendChild(x);n.focus();
+ }
+ el("itemRows").appendChild(row);
+}
+function updateSum(){
+ let s=0;
+ document.querySelectorAll("#itemRows .iprice").forEach(p=>s+=Number(p.value)||0);
+ el("itemsSum").textContent="Items add up to "+money(s);
+}
+
+// "Paid with" suggestions = every payment you've used before
+function fillPayments(){
+ let dl=el("payList");dl.innerHTML="";
+ [...new Set(get().map(a=>a.payment))].filter(p=>p!=="Not set").forEach(p=>{
+  let o=document.createElement("option");o.value=p;dl.appendChild(o);
+ });
 }
 
 function renderTracker(){
- let all=get(),rows=el("expenseRows");
- if(!rows)return;
+ let all=get(),list=el("expenseList");
+ if(!list)return;
 
  // month dropdown (every month that has expenses + this month)
  let keys=[...new Set(all.map(a=>a.date.slice(0,7)).concat(today().slice(0,7)))].sort().reverse();
@@ -127,20 +162,28 @@ function renderTracker(){
  if(viewPay!=="all"&&!pays.includes(viewPay))viewPay="all";
  ps.value=viewPay;
 
+ // one card per expense: store, date + tags, total, then the products with prices
  let x=mx.filter(a=>viewPay==="all"||a.payment===viewPay);
- rows.innerHTML="";
+ list.innerHTML="";
+ if(!x.length)list.textContent="No expenses here yet.";
+ let make=(tag,cls,text)=>{let e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
  x.sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).forEach((a,i)=>{
-  let tr=document.createElement("tr");
-  [(i+1)+")",a.date,a.name,a.description||"—",a.category,a.payment,money(a.amount)].forEach(v=>{
-   let td=document.createElement("td");td.textContent=v;tr.appendChild(td);
+  let card=make("div","exp"),head=make("div","exphead"),main=make("div","expmain"),right=make("div","expright");
+  let meta=make("div","meta",niceDate(a.date));
+  meta.appendChild(make("span","tag",a.category));
+  if(a.payment!=="Not set")meta.appendChild(make("span","tag",a.payment));
+  main.append(make("div","store",a.store),meta);
+  let del=make("button","delete","delete");
+  del.onclick=()=>{save(get().filter(z=>z.id!==a.id));fillPayments();renderTracker()};
+  right.append(make("b","expamt",money(a.amount)),del);
+  head.append(make("span","num",(i+1)+")"),main,right);
+  let items=make("div","items");
+  a.items.forEach(it=>{
+   let line=make("div","itemline");
+   line.append(make("span",null,it.name||"(item)"),make("span",null,money(it.price)));
+   items.appendChild(line);
   });
-  let td=document.createElement("td"),b=document.createElement("button");
-  b.textContent="delete";b.className="delete";
-  b.onclick=()=>{
-   let p=el("payment").value;
-   save(get().filter(z=>z.id!==a.id));fillPayments(p);renderTracker();
-  };
-  td.appendChild(b);tr.appendChild(td);rows.appendChild(tr);
+  card.append(head,items);list.appendChild(card);
  });
 
  el("totalSpent").textContent=money(all.reduce((s,a)=>s+a.amount,0));
