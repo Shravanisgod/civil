@@ -4,28 +4,39 @@
 <title>Analysis</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-body{font-family:Arial;background:#f0f3f8;color:#222;margin:0}
-header{background:#0046be;color:white;padding:18px 20px}
-header h1{margin:0;font-size:26px}
-main{max-width:950px;margin:auto;padding:0 20px 20px}
-.box{background:white;padding:15px;margin:15px 0;border:1px solid #ccd3e0;border-radius:6px}
-button{padding:9px;cursor:pointer;background:#ffe000;color:#001e73;border:none;border-radius:4px;font-weight:bold;font-size:15px;margin-top:15px}
-button:hover{background:#ffd000}
-h3{color:#0046be;margin-top:0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.metric b{font-size:28px;display:block;margin-top:10px;color:#0046be}
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f0f3f8;color:#222;margin:0;font-size:15px}
+header{background:#0046be;color:white;padding:16px 20px}
+.top{max-width:1000px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+header h1{margin:0;font-size:24px}
+main{max-width:1000px;margin:auto;padding:0 20px 40px}
+.box{background:white;padding:16px;margin:16px 0;border:1px solid #ccd3e0;border-radius:6px}
+button{padding:9px 14px;cursor:pointer;background:transparent;color:white;border:1px solid white;border-radius:4px;font-weight:bold;font-size:15px}
+button:hover{background:rgba(255,255,255,.15)}
+h3{color:#0046be;margin:0 0 12px;font-size:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid .box{margin:16px 0 0}
+.metric{color:#666;font-size:13px}
+.metric b{font-size:28px;display:block;margin-top:6px;color:#0046be}
+.metric p{margin:8px 0 0}
 .barrow{display:grid;grid-template-columns:100px 1fr 75px;gap:8px;margin:12px 0}
+.barrow b{text-align:right}
 .track{background:#e1e6ef;height:12px;margin-top:3px}
 .fill{background:#0046be;height:12px}
 canvas{width:100%;display:block}
 li{margin-bottom:10px;line-height:1.4}
+ul{padding-left:20px;margin:0}
 @media(max-width:600px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header><h1>Analysis</h1></header>
+<header>
+<div class="top">
+<h1>Analysis</h1>
+<button onclick="location.href='index.html'">Back</button>
+</div>
+</header>
 <main>
-<button onclick="location.href='index.html'">back</button>
 
 <div class="grid">
 <div class="box metric">
@@ -42,7 +53,7 @@ Average month
 <div class="box">
 <h3>Monthly spending</h3>
 <canvas id="monthlyChart" width="900" height="250"></canvas>
-<p id="chartNote"></p>
+<p id="chartNote" class="metric"></p>
 </div>
 
 <div class="grid">
