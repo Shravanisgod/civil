@@ -1,166 +1,182 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Expense Tracker</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<style>
-*{box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#f0f3f8;color:#222;margin:0;font-size:15px}
-header{background:#0046be;color:white;padding:16px 20px}
-.top{max-width:1000px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-header h1{margin:0;font-size:24px}
-header p{margin:4px 0 0;font-size:14px;opacity:.9}
-main{max-width:1000px;margin:auto;padding:0 20px 80px}
-.note{color:#777;font-size:13px;margin:14px 0 0}
-.box{background:white;padding:16px;margin:16px 0;border:1px solid #ccd3e0;border-radius:6px}
-h3{color:#0046be;margin:0 0 12px;font-size:18px}
-h4{color:#0046be;margin:0 0 6px}
-input,select,button{padding:9px 10px;font-size:15px;font-family:inherit}
-input,select{width:100%;border:1px solid #aab4c8;border-radius:4px;background:white}
-input:focus,select:focus{outline:2px solid #0046be;outline-offset:0;border-color:#0046be}
-button{cursor:pointer;background:#ffe000;color:#001e73;border:none;border-radius:4px;font-weight:bold}
-button:hover{background:#ffd000}
-button.ghost{background:white;color:#0046be;border:1px solid #0046be}
-button.ghost:hover{background:#e8eefc}
-header button.ghost{background:transparent;color:white;border-color:white}
-header button.ghost:hover{background:rgba(255,255,255,.15)}
-button.delete{background:none;color:#c8102e;font-weight:normal;text-decoration:underline;padding:4px}
-button.chip{background:#e8eefc;color:#0046be;border:1px solid #c5d3f5;border-radius:14px;padding:4px 12px;font-size:13px;font-weight:normal;margin:6px 6px 0 0}
-button.chip.on{background:#0046be;color:white;border-color:#0046be}
-
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
-.tile{background:white;border:1px solid #ccd3e0;border-radius:6px;padding:12px 16px}
-.tile span{display:block;color:#666;font-size:13px}
-.tile b{display:block;font-size:24px;color:#0046be;margin-top:4px}
-
-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.wide{grid-column:1/-1}
-.f{display:block;font-size:13px;color:#555;font-weight:bold}
-.f input,.f select{margin-top:4px;font-weight:normal;color:#222}
-.itemrow{display:grid;grid-template-columns:1fr 120px 34px;gap:8px;margin-top:6px}
-.hint{color:#666;font-size:13px;margin:6px 0 0}
-.err{color:#c8102e;font-size:14px;margin-left:12px}
-.actions button{padding:11px 26px}
-
-.filters{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.sumrow{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #e1e6ef}
-.sheet{max-height:560px;overflow:auto;border:1px solid #ccd3e0;border-radius:4px;margin-top:16px}
-table{width:100%;border-collapse:collapse;min-width:760px;font-size:14px}
-th{position:sticky;top:0;background:#0046be;color:white;text-align:left;padding:9px 10px;white-space:nowrap;border-right:1px solid #2f63c9}
-td{padding:8px 10px;border:1px solid #e1e6ef;vertical-align:top}
-tbody tr:nth-child(even){background:#f7f9fd}
-tbody tr:hover{background:#eaf1ff}
-td.idx{color:#0046be;font-weight:bold}
-td.nowrap{white-space:nowrap}
-td.store{font-weight:bold}
-td.money,th.money{text-align:right;white-space:nowrap;font-weight:bold;font-variant-numeric:tabular-nums}
-.itemline{display:flex;justify-content:space-between;gap:16px;padding:1px 0}
-.itemline span:last-child{color:#555;font-variant-numeric:tabular-nums}
-tfoot td{position:sticky;bottom:0;background:#e8eefc;font-weight:bold;border-top:2px solid #0046be}
-#emptyMsg{color:#666;margin:16px 0 0}
-
-#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#001e73;color:white;padding:10px 16px;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.3);z-index:10;max-width:90%}
-#toast[hidden]{display:none}
-#toast button{margin-left:8px;padding:4px 12px}
-
-@media(max-width:600px){
- form,.filters,.grid2{grid-template-columns:1fr}
- .stats{grid-template-columns:1fr}
- .tile b{font-size:20px}
-}
-</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gaming & Coding Proposal</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+
 <header>
-<div class="top">
-<div>
-<h1>Expense Tracker</h1>
-<p>Track all of your expenses and see how you spend your money</p>
-</div>
-<button class="ghost" onclick="location.href='analysis.html'">Analysis page</button>
-</div>
+    <div class="nav">
+        <h2>Personal Development Plan</h2>
+        <span>2026 PROPOSAL</span>
+    </div>
 </header>
+
 <main>
-<p class="note">For appa to prove that i can actually code and am not stupid</p>
+    <section class="hero">
+        <p class="eyebrow">A BALANCED APPROACH</p>
+        <h1>Learning, responsibility<br>and recreation.</h1>
+        <p>A practical weekly schedule that makes room for coding, schoolwork and gaming.</p>
+        <button onclick="document.getElementById('proposal').scrollIntoView({behavior:'smooth'})">
+            View my proposal
+        </button>
+    </section>
 
-<div class="stats">
-<div class="tile"><span>Total spent</span><b id="totalSpent">$0.00</b></div>
-<div class="tile"><span id="monthLabel">This month spent</span><b id="monthSpent">$0.00</b></div>
-<div class="tile"><span>Entries</span><b id="expenseCount">0</b></div>
-</div>
+    <section class="stats">
+        <div class="card">
+            <span>Weekly coding</span>
+            <strong>14 hours</strong>
+            <small>2 hours every day</small>
+        </div>
+        <div class="card">
+            <span>Weekly gaming</span>
+            <strong>7 hours</strong>
+            <small>1 hour earned per day</small>
+        </div>
+        <div class="card">
+            <span>Trial period</span>
+            <strong>30 days</strong>
+            <small>Review results together</small>
+        </div>
+    </section>
 
-<div class="box">
-<h3>Add expense</h3>
-<form id="expenseForm">
-<label class="f">Date<input id="date" type="date" required></label>
-<label class="f">Category
-<select id="category">
-<option>Groceries</option>
-<option>Supercenter</option>
-<option>Whole Foods</option>
-<option>Gas</option>
-<option>Food</option>
-<option>Transportation</option>
-<option>Bills</option>
-<option>Shopping</option>
-<option>Electronics</option>
-<option>Entertainment</option>
-<option>Health</option>
-<option>Education</option>
-<option>One-time</option>
-<option>Clothing</option>
-<option>Misc</option>
-</select>
-</label>
-<label class="f">Store<input id="store" placeholder="Like Walmart" required autocomplete="off"></label>
-<div>
-<label class="f">Paid with<input id="payment" placeholder="Type it, like Cash, Card or Venmo" required autocomplete="off"></label>
-<div id="payChips"></div>
-</div>
-<div class="wide">
-<div class="f">What you bought</div>
-<div id="itemRows"></div>
-</div>
-<div class="wide">
-<label class="f">Total on the bill (optional)<input id="amount" type="number" min="0.01" step="0.01" placeholder="Leave blank to add up the items"></label>
-<p class="hint" id="itemsSum"></p>
-</div>
-<div class="wide actions"><button>Add expense</button><span id="formMsg" class="err"></span></div>
-</form>
-</div>
+    <section class="section" id="proposal">
+        <div class="section-heading">
+            <p class="eyebrow">01 / THE PROPOSAL</p>
+            <h2>A reasonable weekly schedule</h2>
+            <p>Two hours of coding daily, with one hour of gaming allowance earned each day.</p>
+        </div>
 
-<div class="box">
-<h3>Expenses</h3>
-<div class="filters">
-<label class="f">Month<select id="viewMonth"></select></label>
-<label class="f">Paid with<select id="viewPay"></select></label>
-</div>
-<p><b id="viewTotal"></b></p>
-<div class="grid2">
-<div><h4>By category</h4><div id="catSummary"></div></div>
-<div><h4>By payment</h4><div id="paySummary"></div></div>
-</div>
-<p id="emptyMsg">No expenses here yet.</p>
-<div class="sheet" id="sheet">
-<table>
-<thead><tr><th>#</th><th>Date</th><th>Store</th><th>Items</th><th>Category</th><th>Paid with</th><th class="money">Total</th><th></th></tr></thead>
-<tbody id="expenseRows"></tbody>
-<tfoot><tr><td colspan="6">Total of what's shown</td><td class="money" id="shownTotal"></td><td></td></tr></tfoot>
-</table>
-</div>
-</div>
+        <div class="card">
+            <div class="schedule" id="schedule"></div>
+        </div>
+    </section>
 
-<div class="box">
-<h3>Backup</h3>
-<p class="hint">Your expenses are saved in this browser. Download a backup so you never lose them.</p>
-<button class="ghost" id="exportBtn">Download backup</button>
-<button class="ghost" id="importBtn">Load backup</button>
-<button class="delete" id="clearAll">Clear everything</button>
-<input id="importFile" type="file" accept=".json,application/json" hidden>
-</div>
+    <section class="section">
+        <div class="section-heading">
+            <p class="eyebrow">02 / FLEXIBILITY</p>
+            <h2>Stackable gaming hours</h2>
+            <p>Unused time can be saved for another day instead of being lost.</p>
+        </div>
+
+        <div class="card">
+            <div class="balance">
+                <div>
+                    <span class="muted">Available gaming time</span>
+                    <h2 id="balance">7 hours</h2>
+                </div>
+                <span class="pill">7-hour weekly cap</span>
+            </div>
+
+            <div class="progress">
+                <div id="progress"></div>
+            </div>
+
+            <p class="muted" id="balanceText">Your weekly allowance is ready.</p>
+
+            <div class="controls">
+                <button class="secondary" onclick="addTime(1)">+ Add earned hour</button>
+                <button class="secondary" onclick="useTime(1)">Use 1 hour</button>
+                <button class="secondary" onclick="resetTime()">Reset week</button>
+            </div>
+
+            <p class="hint">Demonstration tracker: this is a proposed allowance calculator, not an automatic timer. Hours are limited to 7 per week.</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-heading">
+            <p class="eyebrow">03 / THE REASONS</p>
+            <h2>Why this arrangement works</h2>
+        </div>
+
+        <div class="reason-grid">
+            <div class="card">
+                <h3>01. Education first</h3>
+                <p>Fourteen hours of coding each week is a serious commitment to learning a useful skill.</p>
+            </div>
+            <div class="card">
+                <h3>02. Consistency</h3>
+                <p>Daily coding creates a routine instead of relying on occasional long sessions.</p>
+            </div>
+            <div class="card">
+                <h3>03. Balance</h3>
+                <p>Gaming is a recreational activity. A reasonable allowance makes room for both work and relaxation.</p>
+            </div>
+            <div class="card">
+                <h3>04. Accountability</h3>
+                <p>Schoolwork, grades and household responsibilities remain priorities.</p>
+            </div>
+            <div class="card">
+                <h3>05. Flexibility</h3>
+                <p>Stacking unused hours allows longer sessions on free days without increasing the weekly limit.</p>
+            </div>
+            <div class="card">
+                <h3>06. Measurable results</h3>
+                <p>A 30-day trial gives us real results to review before making a long-term decision.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-heading">
+            <p class="eyebrow">04 / COMPARISON</p>
+            <h2>Two possible arrangements</h2>
+        </div>
+
+        <div class="card table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Current proposal</th>
+                        <th>Suggested compromise</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Coding</td><td>2 hours on weekends</td><td>2 hours daily</td></tr>
+                    <tr><td>Gaming</td><td>1 hour per week</td><td>1 hour per day</td></tr>
+                    <tr><td>Weekly coding</td><td>4 hours</td><td>14 hours</td></tr>
+                    <tr><td>Weekly gaming</td><td>1 hour</td><td>7 hours</td></tr>
+                    <tr><td>Saved gaming time</td><td>Not included</td><td>Yes, within weekly limit</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="section" id="agreement">
+        <div class="section-heading">
+            <p class="eyebrow">05 / ACCOUNTABILITY</p>
+            <h2>The 30-day trial</h2>
+            <p>A trial gives both sides a chance to see whether the schedule works.</p>
+        </div>
+
+        <div class="card">
+            <label><input type="checkbox"> I will complete my schoolwork first.</label>
+            <label><input type="checkbox"> I will dedicate 2 hours daily to coding.</label>
+            <label><input type="checkbox"> I will stay within my 7-hour weekly gaming limit.</label>
+            <label><input type="checkbox"> I will keep my grades and responsibilities on track.</label>
+            <label><input type="checkbox"> We will review the arrangement after 30 days.</label>
+
+            <div class="agreement-actions">
+                <button onclick="window.print()">Print proposal</button>
+                <button class="secondary" onclick="copyProposal()">Copy agreement</button>
+            </div>
+            <p id="copyMessage" class="muted"></p>
+        </div>
+    </section>
+
+    <footer>
+        <h2>A balanced plan. Measurable results.</h2>
+        <p>This is a proposal for discussion, not a demand.</p>
+        <p>Prepared for family discussion · December 2026</p>
+    </footer>
 </main>
-<div id="toast" hidden></div>
+
 <script src="game.js"></script>
 </body>
 </html>
