@@ -75,7 +75,7 @@ Gaming: 1 hour earned daily (7 hours weekly maximum).
 
 Unused gaming hours can be saved for another day within the same week.
 
-Schoolwork and household responsibilities come first.
+Schoolwork will ALWAYS come first. Gaming is never a priority, only a priviliage and i will RESPECT that.
 
 We will try this arrangement for 30 days and review the results together.
 
