@@ -1,46 +1,72 @@
 const WEEKLY_LIMIT = 7;
-let availableHours = WEEKLY_LIMIT;
+const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+let week = { done: [], used: 0 };
+try {
+    const saved = JSON.parse(localStorage.getItem("codeplay"));
+    if (saved && Array.isArray(saved.done)) week = saved;
+} catch {}
 
-function addTime(hours) {
-    if (availableHours + hours > WEEKLY_LIMIT) {
-        alert("You cannot exceed the 7-hour weekly allowance.");
-        return;
+function save() {
+    try { localStorage.setItem("codeplay", JSON.stringify(week)); } catch {}
+}
+
+function toast(text) {
+    const box = document.getElementById("toast");
+    box.textContent = text;
+    box.classList.add("show");
+    clearTimeout(box.timer);
+    box.timer = setTimeout(() => box.classList.remove("show"), 2500);
+}
+
+function toggleDay(day) {
+    const index = week.done.indexOf(day);
+    if (index === -1) {
+        week.done.push(day);
+        toast("Nice work! 1 gaming hour earned 🎉");
+    } else if (week.done.length > week.used) {
+        week.done.splice(index, 1);
+    } else {
+        toast("That hour has already been used.");
     }
-    availableHours += hours;
     updateTracker();
 }
 
 function useTime(hours) {
-    if (availableHours < hours) {
-        alert("You do not have enough available gaming time.");
+    if (week.done.length - week.used < hours) {
+        toast("No hours yet. Tick a coding day first.");
         return;
     }
-    availableHours -= hours;
+    week.used += hours;
     updateTracker();
 }
 
 function resetTime() {
-    availableHours = WEEKLY_LIMIT;
+    week = { done: [], used: 0 };
     updateTracker();
 }
 
 function updateTracker() {
-    const unit = availableHours === 1 ? " hour" : " hours";
-    document.getElementById("balance").textContent = availableHours + unit;
-    document.getElementById("progress").style.width = (availableHours / WEEKLY_LIMIT * 100) + "%";
-    document.getElementById("balanceText").textContent = availableHours === 0
-        ? "Your weekly gaming allowance has been used."
-        : availableHours + unit + " available this week.";
+    const left = week.done.length - week.used;
+    const unit = left === 1 ? " hour" : " hours";
+    document.getElementById("balance").textContent = left + unit;
+    document.getElementById("progress").style.width = (left / WEEKLY_LIMIT * 100) + "%";
+    document.getElementById("balanceText").textContent =
+        `${week.done.length} earned, ${week.used} used this week.`;
+    document.getElementById("weekText").innerHTML =
+        `<strong>${week.done.length * 2} of 14</strong> coding hours logged this week`;
+    buildSchedule();
+    save();
 }
 
 function buildSchedule() {
-    const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
-    document.getElementById("schedule").innerHTML = days.map(day => `
-        <div class="schedule-row">
-            <span class="day">${day}</span>
+    document.getElementById("schedule").innerHTML = DAYS.map(day => {
+        const done = week.done.includes(day);
+        return `<div class="schedule-row ${done ? "done" : ""}">
+            <button class="day" onclick="toggleDay('${day}')" aria-pressed="${done}">${done ? "✅" : "⬜"} ${day}</button>
             <span class="schedule-tag">Coding: <strong>2 hours</strong></span>
-            <span class="schedule-tag">Gaming: <strong>1 hour earned</strong></span>
-        </div>`).join("");
+            <span class="schedule-tag">Gaming: <strong>${done ? "1 hour earned!" : "1 hour"}</strong></span>
+        </div>`;
+    }).join("");
 }
 
 function copyProposal() {
@@ -99,6 +125,13 @@ function countUp(el) {
     });
 }
 
-buildSchedule();
+const themeButton = document.getElementById("theme");
+function setTheme(dark) {
+    document.body.classList.toggle("dark", dark);
+    themeButton.textContent = dark ? "☀️" : "🌙";
+}
+themeButton.onclick = () => setTheme(!document.body.classList.contains("dark"));
+setTheme(matchMedia("(prefers-color-scheme: dark)").matches);
+
 updateTracker();
 setupAnimations();
