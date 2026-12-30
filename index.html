@@ -1,50 +1,487 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gaming &amp; Coding Proposal</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Personal Development Plan</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-<div id="scrollbar"></div>
-<header><div class="nav"><h2>🎮 Code<b>&amp;</b>Play</h2>
-<nav><a href="#proposal">Schedule</a><a href="#why">Why</a><a href="#faq">Questions</a><a href="#agreement">Agreement</a></nav>
-<button class="secondary" id="theme" aria-label="Switch light or dark mode">🌙</button></div></header>
+
+<div class="background-glow glow-one"></div>
+<div class="background-glow glow-two"></div>
+
+<header class="navbar">
+    <a href="#" class="brand">
+        <span class="brand-icon">✦</span>
+        <span>MY <strong>PLAN</strong></span>
+    </a>
+
+    <nav>
+        <a href="#proposal">Proposal</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#tracker">Tracker</a>
+        <a href="#agreement">Agreement</a>
+    </nav>
+
+    <a href="#proposal" class="nav-button">Explore plan <span>↗</span></a>
+</header>
+
 <main>
-<section class="hero">
-<div class="ring" aria-label="2 hours coding for every 1 hour gaming"><div><strong>2 : 1</strong>code to play</div></div>
-<p class="eyebrow">A balanced approach</p>
-<h1>Learning, coding<br>and gaming</h1>
-<p>A practical weekly schedule that makes room for coding, schoolwork and gaming.</p>
-<button onclick="document.getElementById('proposal').scrollIntoView({behavior:'smooth'})">View my proposal</button>
-</section>
-<section class="stats"><div class="card"><span>Weekly coding</span><strong data-count="14">14 hours</strong><small>2 hours every day</small></div><div class="card"><span>Weekly gaming</span><strong data-count="7">7 hours</strong><small>1 hour earned per day</small></div><div class="card"><span>Trial period</span><strong data-count="30">30 days</strong><small>Review results together</small></div></section>
-<section class="section" id="proposal"><div class="section-heading"><p class="eyebrow">01 / The proposal</p><h2>A reasonable weekly schedule</h2><p>Two hours of coding daily, with one hour of gaming allowance earned each day.</p></div>
-<div class="card"><p id="weekText"></p><div id="schedule"></div></div></section>
-<section class="section"><div class="section-heading"><p class="eyebrow">02 / Flexibility</p><h2>Stackable gaming hours</h2><p>Tick a day in the schedule once the coding is done. Each one earns an hour, and unused hours carry over within the week.</p></div>
-<div class="card">
-<div class="balance"><div><span class="muted">Available gaming time</span><h2 id="balance">0 hours</h2></div><span class="pill">7-hour weekly cap</span></div>
-<div class="progress"><div id="progress"></div></div>
-<p class="muted" id="balanceText">Your weekly allowance is ready.</p>
-<div class="controls">
-<button class="secondary" onclick="useTime(1)">Use 1 hour</button>
-<button class="secondary" onclick="resetTime()">Reset week</button>
-</div>
-<p class="hint">Demonstration tracker: this is a proposed allowance calculator, not an automatic timer. Hours are limited to 7 per week.</p>
-</div></section>
-<section class="section" id="why"><div class="section-heading"><p class="eyebrow">03 / The reasons</p><h2>Why this arrangement works</h2></div><div class="reason-grid"><div class="card"><h3>📚 Education first</h3><p>Fourteen hours of coding each week is a serious commitment to learning a useful skill.</p></div><div class="card"><h3>🔁 Consistency</h3><p>Daily coding creates a routine instead of relying on occasional long sessions.</p></div><div class="card"><h3>⚖️ Balance</h3><p>Gaming is a recreational activity. A reasonable allowance makes room for both work and relaxation.</p></div><div class="card"><h3>✅ Accountability</h3><p>Schoolwork, grades and household responsibilities remain priorities.</p></div><div class="card"><h3>🕒 Flexibility</h3><p>Stacking unused hours allows longer sessions on free days without increasing the weekly limit.</p></div><div class="card"><h3>📈 Measurable results</h3><p>A 30-day trial gives us real results to review before making a long-term decision.</p></div></div></section>
-<section class="section"><div class="section-heading"><p class="eyebrow">04 / Comparison</p><h2>Two possible arrangements</h2></div>
-<div class="card table-wrap"><table><thead><tr><th>Category</th><th>Current arrangement</th><th>Suggested compromise</th></tr></thead><tbody><tr><td>Coding</td><td>2 hours on weekends</td><td>2 hours daily</td></tr><tr><td>Gaming</td><td>1 hour per week</td><td>1 hour per day</td></tr><tr><td>Weekly coding</td><td>4 hours</td><td>14 hours</td></tr><tr><td>Weekly gaming</td><td>1 hour</td><td>7 hours</td></tr><tr><td>Saved gaming time</td><td>Not included</td><td>Yes, within weekly limit</td></tr></tbody></table></div></section>
-<section class="section" id="faq"><div class="section-heading"><h2>Questions you might ask</h2></div><details class='card'><summary>What if schoolwork isn't done?</summary><p>Schoolwork comes first. Gaming waits until it is finished.</p></details><details class='card'><summary>What if I miss a day of coding?</summary><p>No coding means no gaming hour earned for that day.</p></details><details class='card'><summary>What if grades slip?</summary><p>We pause and talk about it, without waiting for the 30 days to end.</p></details><details class='card'><summary>Does saved time add extra hours?</summary><p>No. The weekly limit stays at 7 hours.</p></details></section>
-<section class="section" id="agreement"><div class="section-heading"><p class="eyebrow">05 / Accountability</p><h2>The 30-day trial</h2><p>A trial gives both sides a chance to see whether the schedule works.</p></div>
-<div class="card"><label><input type="checkbox"> I will complete my schoolwork first.</label><label><input type="checkbox"> I will dedicate 2 hours daily to coding.</label><label><input type="checkbox"> I will stay within my 7-hour weekly gaming limit.</label><label><input type="checkbox"> I will keep my grades and responsibilities on track.</label><label><input type="checkbox"> We will review the arrangement after 30 days.</label>
-<div class="sign"><span>My signature</span><span>Parent / guardian signature</span></div>
-<div class="agreement-actions"><button onclick="window.print()">Print proposal</button> <button class="secondary" onclick="copyProposal()">Copy agreement</button></div>
-<p id="copyMessage" class="muted"></p></div></section>
-<footer><h2>A balanced plan. Measurable results.</h2><p>This is a proposal for discussion, not a demand.</p><p>Prepared for family discussion · December 2026</p></footer>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="status-label">
+                <span class="status-dot"></span>
+                A PLAN FOR BALANCE
+            </div>
+
+            <h1>
+                Building skills.<br>
+                <span>Making room</span><br>
+                for fun.
+            </h1>
+
+            <p class="hero-description">
+                A balanced weekly plan that prioritizes learning,
+                responsibility, and time to enjoy gaming.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#proposal" class="primary-button">
+                    View my proposal <span>→</span>
+                </a>
+                <a href="#schedule" class="text-button">
+                    See weekly schedule
+                </a>
+            </div>
+
+            <div class="hero-note">
+                <span>✦</span>
+                A practical 30-day trial proposal
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="visual-card visual-main">
+                <div class="visual-top">
+                    <span>WEEKLY GOALS</span>
+                    <span class="visual-icon">✦</span>
+                </div>
+
+                <div class="visual-number">21<span> hrs</span></div>
+                <p>Dedicated time each week</p>
+
+                <div class="visual-divider"></div>
+
+                <div class="visual-stat">
+                    <div class="mini-icon purple">⌘</div>
+                    <div>
+                        <strong>14 hours</strong>
+                        <small>Learning & coding</small>
+                    </div>
+                    <span class="check">✓</span>
+                </div>
+
+                <div class="visual-stat">
+                    <div class="mini-icon blue">◈</div>
+                    <div>
+                        <strong>7 hours</strong>
+                        <small>Gaming allowance</small>
+                    </div>
+                    <span class="check">✓</span>
+                </div>
+            </div>
+
+            <div class="floating-card floating-one">
+                <span class="floating-icon">⚡</span>
+                <div>
+                    <strong>Consistency</strong>
+                    <small>Every single day</small>
+                </div>
+            </div>
+
+            <div class="floating-card floating-two">
+                <span class="floating-icon">✧</span>
+                <div>
+                    <strong>30 days</strong>
+                    <small>Trial period</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon purple">⌘</div>
+            <p>CODING EACH WEEK</p>
+            <h2>14 <span>hours</span></h2>
+            <small>2 hours every day</small>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon blue">◈</div>
+            <p>GAMING EACH WEEK</p>
+            <h2>7 <span>hours</span></h2>
+            <small>1 hour earned per day</small>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon orange">◷</div>
+            <p>TRIAL PERIOD</p>
+            <h2>30 <span>days</span></h2>
+            <small>Review results together</small>
+        </div>
+    </section>
+
+    <!-- PROPOSAL -->
+    <section class="section" id="proposal">
+        <div class="section-heading">
+            <div>
+                <span class="section-label">01 — THE PROPOSAL</span>
+                <h2>A plan that works for <span>both sides.</span></h2>
+            </div>
+            <p>
+                The goal is simple: take coding seriously while
+                still having a reasonable amount of free time.
+            </p>
+        </div>
+
+        <div class="proposal-grid">
+            <div class="proposal-card coding-card">
+                <div class="card-top">
+                    <div class="large-icon purple">⌘</div>
+                    <span class="tag purple-tag">LEARNING</span>
+                </div>
+                <h3>Dedicated coding time</h3>
+                <div class="big-number">2 <span>hours/day</span></div>
+                <p>
+                    Spend time learning programming, building projects,
+                    solving problems, and improving technical skills.
+                </p>
+                <div class="card-bottom">
+                    <span>Weekly commitment</span>
+                    <strong>14 hours</strong>
+                </div>
+            </div>
+
+            <div class="proposal-card gaming-card">
+                <div class="card-top">
+                    <div class="large-icon blue">◈</div>
+                    <span class="tag blue-tag">RECREATION</span>
+                </div>
+                <h3>Reasonable gaming time</h3>
+                <div class="big-number">1 <span>hour/day</span></div>
+                <p>
+                    Earn one hour of gaming time per day, with unused
+                    hours saved for another day that same week.
+                </p>
+                <div class="card-bottom">
+                    <span>Weekly maximum</span>
+                    <strong>7 hours</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCHEDULE -->
+    <section class="section" id="schedule">
+        <div class="section-heading">
+            <div>
+                <span class="section-label">02 — WEEKLY ROUTINE</span>
+                <h2>A clear <span>weekly schedule.</span></h2>
+            </div>
+            <p>
+                A simple daily routine makes it easier to stay
+                consistent and manage time.
+            </p>
+        </div>
+
+        <div class="glass-card schedule-card">
+            <div class="schedule-header">
+                <div>
+                    <h3>Weekly overview</h3>
+                    <p>Monday through Sunday</p>
+                </div>
+                <span class="schedule-badge">7 DAYS</span>
+            </div>
+
+            <div class="schedule-table">
+                <div class="schedule-row schedule-labels">
+                    <span>DAY</span>
+                    <span>CODING</span>
+                    <span>GAMING</span>
+                </div>
+                <div id="scheduleRows"></div>
+            </div>
+
+            <div class="schedule-footer">
+                <span>Weekly total</span>
+                <div>
+                    <strong>14 hrs coding</strong>
+                    <strong>7 hrs gaming</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRACKER -->
+    <section class="section" id="tracker">
+        <div class="section-heading">
+            <div>
+                <span class="section-label">03 — INTERACTIVE DEMO</span>
+                <h2>Gaming time <span>tracker.</span></h2>
+            </div>
+            <p>
+                See how the weekly gaming allowance could work.
+                Unused hours can be saved within the week.
+            </p>
+        </div>
+
+        <div class="glass-card tracker-card">
+            <div class="tracker-top">
+                <div>
+                    <span class="muted-label">AVAILABLE GAMING TIME</span>
+                    <div class="tracker-number">
+                        <span id="availableHours">0</span>
+                        <small>hours</small>
+                    </div>
+                </div>
+                <div class="tracker-limit">
+                    <span>WEEKLY LIMIT</span>
+                    <strong>7 HOURS</strong>
+                </div>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div class="progress-labels">
+                <span id="usedLabel">0 hours used</span>
+                <span id="earnedLabel">0 of 7 earned</span>
+            </div>
+
+            <div class="tracker-details">
+                <div>
+                    <span>Earned</span>
+                    <strong id="earnedHours">0 hrs</strong>
+                </div>
+                <div>
+                    <span>Used</span>
+                    <strong id="usedHours">0 hrs</strong>
+                </div>
+                <div>
+                    <span>Remaining</span>
+                    <strong id="remainingHours">0 hrs</strong>
+                </div>
+            </div>
+
+            <div class="tracker-actions">
+                <button class="primary-button" id="earnButton">
+                    + Earn 1 hour
+                </button>
+                <button class="outline-button" id="useButton">
+                    Use 1 hour
+                </button>
+                <button class="reset-button" id="resetButton">
+                    Reset week ↻
+                </button>
+            </div>
+
+            <p class="tracker-notice" id="trackerMessage">
+                Earn your first hour to get started.
+            </p>
+
+            <p class="demo-note">
+                This is a demonstration. It does not automatically track
+                computer usage. The tracker resets when the page is reloaded.
+            </p>
+        </div>
+    </section>
+
+    <!-- REASONS -->
+    <section class="section" id="reasons">
+        <div class="section-heading">
+            <div>
+                <span class="section-label">04 — WHY IT WORKS</span>
+                <h2>More than just <span>gaming time.</span></h2>
+            </div>
+            <p>
+                This proposal is designed to encourage responsibility,
+                learning, and a healthy balance.
+            </p>
+        </div>
+
+        <div class="reasons-grid">
+            <div class="reason-card">
+                <span class="reason-number">01</span>
+                <div class="reason-icon purple">⌘</div>
+                <h3>Education comes first</h3>
+                <p>Fourteen hours of coding each week creates a strong commitment to learning.</p>
+            </div>
+
+            <div class="reason-card">
+                <span class="reason-number">02</span>
+                <div class="reason-icon blue">↗</div>
+                <h3>Build useful skills</h3>
+                <p>Programming helps develop problem-solving, creativity, and technical knowledge.</p>
+            </div>
+
+            <div class="reason-card">
+                <span class="reason-number">03</span>
+                <div class="reason-icon orange">◷</div>
+                <h3>Keep a balance</h3>
+                <p>Having time for recreation makes the weekly routine more balanced.</p>
+            </div>
+
+            <div class="reason-card">
+                <span class="reason-number">04</span>
+                <div class="reason-icon green">✓</div>
+                <h3>Stay accountable</h3>
+                <p>Schoolwork, grades, and household responsibilities remain priorities.</p>
+            </div>
+
+            <div class="reason-card">
+                <span class="reason-number">05</span>
+                <div class="reason-icon pink">✧</div>
+                <h3>Flexible gaming hours</h3>
+                <p>Unused hours can be saved for a free day without increasing the weekly limit.</p>
+            </div>
+
+            <div class="reason-card">
+                <span class="reason-number">06</span>
+                <div class="reason-icon yellow">★</div>
+                <h3>Prove it with results</h3>
+                <p>A 30-day trial allows the arrangement to be reviewed using real results.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMPARISON -->
+    <section class="section">
+        <div class="section-heading">
+            <div>
+                <span class="section-label">05 — THE COMPARISON</span>
+                <h2>Finding a <span>compromise.</span></h2>
+            </div>
+            <p>
+                A proposed alternative that increases coding time
+                while also allowing some recreational time.
+            </p>
+        </div>
+
+        <div class="glass-card comparison-card">
+            <div class="comparison-column">
+                <span class="comparison-label">CURRENT PLAN</span>
+                <h3>Current arrangement</h3>
+                <div class="comparison-item">
+                    <span>Coding</span>
+                    <strong>2 hours on weekends</strong>
+                </div>
+                <div class="comparison-item">
+                    <span>Gaming</span>
+                    <strong>1 hour per week</strong>
+                </div>
+                <div class="comparison-item">
+                    <span>Saved hours</span>
+                    <strong>Not included</strong>
+                </div>
+            </div>
+
+            <div class="comparison-arrow">→</div>
+
+            <div class="comparison-column suggested">
+                <span class="comparison-label">SUGGESTED PLAN</span>
+                <h3>Proposed compromise</h3>
+                <div class="comparison-item">
+                    <span>Coding</span>
+                    <strong>2 hours daily</strong>
+                </div>
+                <div class="comparison-item">
+                    <span>Gaming</span>
+                    <strong>1 hour daily</strong>
+                </div>
+                <div class="comparison-item">
+                    <span>Saved hours</span>
+                    <strong>Yes, within 7/week</strong>
+                </div>
+            </div>
+        </div>
+        <p class="small-disclaimer">
+            The current arrangement above assumes two hours of coding on
+            each weekend day. This can be adjusted if that is not the intended schedule.
+        </p>
+    </section>
+
+    <!-- AGREEMENT -->
+    <section class="section" id="agreement">
+        <div class="agreement-panel">
+            <div class="agreement-content">
+                <span class="section-label">06 — THE 30-DAY TRIAL</span>
+                <h2>Let's put the plan <span>to the test.</span></h2>
+                <p>
+                    Instead of making a permanent decision right away,
+                    we can try this arrangement for 30 days and review
+                    how well it works.
+                </p>
+
+                <div class="checklist" id="checklist">
+                    <label><input type="checkbox"> Complete schoolwork before gaming.</label>
+                    <label><input type="checkbox"> Spend 2 hours daily learning to code.</label>
+                    <label><input type="checkbox"> Stay within the 7-hour weekly gaming limit.</label>
+                    <label><input type="checkbox"> Keep grades and responsibilities on track.</label>
+                    <label><input type="checkbox"> Review the arrangement together after 30 days.</label>
+                </div>
+
+                <div class="agreement-progress">
+                    <div class="agreement-progress-top">
+                        <span>Commitment checklist</span>
+                        <strong id="checkCount">0 / 5</strong>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="checkProgress"></div>
+                    </div>
+                </div>
+
+                <div class="agreement-buttons">
+                    <button class="primary-button" id="printButton">Print proposal ↗</button>
+                    <button class="outline-button" id="copyButton">Copy agreement</button>
+                </div>
+
+                <p class="copy-message" id="copyMessage"></p>
+            </div>
+
+            <div class="agreement-side">
+                <div class="side-star">✦</div>
+                <h3>Balance creates progress.</h3>
+                <p>
+                    The goal isn't to avoid responsibilities.
+                    It's to make time for learning, personal growth,
+                    and recreation.
+                </p>
+                <div class="side-bottom">
+                    <span>PROPOSED TRIAL</span>
+                    <strong>30 DAYS</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
 </main>
-<div id="toast" role="status"></div>
+
+<footer>
+    <div class="footer-brand">✦ MY PLAN</div>
+    <p>A proposal for family discussion.</p>
+    <span>DECEMBER 2026 · PERSONAL DEVELOPMENT PLAN</span>
+</footer>
+
 <script src="game.js"></script>
 </body>
 </html>
