@@ -1,137 +1,178 @@
+
 const WEEKLY_LIMIT = 7;
-const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
-let week = { done: [], used: 0 };
-try {
-    const saved = JSON.parse(localStorage.getItem("codeplay"));
-    if (saved && Array.isArray(saved.done)) week = saved;
-} catch {}
 
-function save() {
-    try { localStorage.setItem("codeplay", JSON.stringify(week)); } catch {}
-}
+let earnedHours = 0;
+let usedHours = 0;
 
-function toast(text) {
-    const box = document.getElementById("toast");
-    box.textContent = text;
-    box.classList.add("show");
-    clearTimeout(box.timer);
-    box.timer = setTimeout(() => box.classList.remove("show"), 2500);
-}
+const days = [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday"
+];
 
-function toggleDay(day) {
-    const index = week.done.indexOf(day);
-    if (index === -1) {
-        week.done.push(day);
-        toast("Nice work! 1 gaming hour earned 🎉");
-    } else if (week.done.length > week.used) {
-        week.done.splice(index, 1);
-    } else {
-        toast("That hour has already been used.");
-    }
-    updateTracker();
-}
-
-function useTime(hours) {
-    if (week.done.length - week.used < hours) {
-        toast("No hours yet. Tick a coding day first.");
-        return;
-    }
-    week.used += hours;
-    updateTracker();
-}
-
-function resetTime() {
-    week = { done: [], used: 0 };
-    updateTracker();
-}
-
-function updateTracker() {
-    const left = week.done.length - week.used;
-    const unit = left === 1 ? " hour" : " hours";
-    document.getElementById("balance").textContent = left + unit;
-    document.getElementById("progress").style.width = (left / WEEKLY_LIMIT * 100) + "%";
-    document.getElementById("balanceText").textContent =
-        `${week.done.length} earned, ${week.used} used this week.`;
-    document.getElementById("weekText").innerHTML =
-        `<strong>${week.done.length * 2} of 14</strong> coding hours logged this week`;
-    buildSchedule();
-    save();
-}
+// BUILD WEEKLY SCHEDULE
 
 function buildSchedule() {
-    document.getElementById("schedule").innerHTML = DAYS.map(day => {
-        const done = week.done.includes(day);
-        return `<div class="schedule-row ${done ? "done" : ""}">
-            <button class="day" onclick="toggleDay('${day}')" aria-pressed="${done}">${done ? "✅" : "⬜"} ${day}</button>
-            <span class="schedule-tag">Coding: <strong>2 hours</strong></span>
-            <span class="schedule-tag">Gaming: <strong>${done ? "1 hour earned!" : "1 hour"}</strong></span>
-        </div>`;
-    }).join("");
+    const container = document.getElementById("scheduleRows");
+
+    container.innerHTML = days.map(day => `
+        <div class="schedule-row">
+            <span>${day}</span>
+            <span>⌘  2 hours</span>
+            <span>◈  1 hour earned</span>
+        </div>
+    `).join("");
 }
 
-function copyProposal() {
-    const agreement = `GAMING AND CODING AGREEMENT
+// GAMING TRACKER
 
-Coding: 2 hours daily (14 hours weekly).
-Gaming: 1 hour earned daily (7 hours weekly maximum).
+function updateTracker() {
+    const available = earnedHours - usedHours;
+    const percentage = (earnedHours / WEEKLY_LIMIT) * 100;
 
-Unused gaming hours can be saved for another day within the same week.
+    document.getElementById("availableHours").textContent = available;
+    document.getElementById("earnedHours").textContent = earnedHours + " hrs";
+    document.getElementById("usedHours").textContent = usedHours + " hrs";
+    document.getElementById("remainingHours").textContent = available + " hrs";
 
-Schoolwork will ALWAYS come first. Gaming is never a priority, only a privilege, and I will RESPECT that.
+    document.getElementById("progressFill").style.width =
+        percentage + "%";
 
-We will try this arrangement for 30 days and review the results together.
+    document.getElementById("usedLabel").textContent =
+        usedHours + " hours used";
 
-The goal is to balance learning, responsibility and recreation.`;
+    document.getElementById("earnedLabel").textContent =
+        earnedHours + " of 7 earned";
+
+    const message = document.getElementById("trackerMessage");
+
+    if (earnedHours === 0) {
+        message.textContent = "Earn your first hour to get started.";
+    } else if (earnedHours === WEEKLY_LIMIT && usedHours === earnedHours) {
+        message.textContent = "You have used your full weekly allowance.";
+    } else if (available === 0) {
+        message.textContent = "You have earned all your hours and used them.";
+    } else {
+        message.textContent =
+            "You have " + available + " gaming " +
+            (available === 1 ? "hour" : "hours") + " available.";
+    }
+
+    document.getElementById("earnButton").disabled =
+        earnedHours >= WEEKLY_LIMIT;
+
+    document.getElementById("useButton").disabled =
+        available <= 0;
+}
+
+// EARN AN HOUR
+
+function earnHour() {
+    if (earnedHours >= WEEKLY_LIMIT) {
+        document.getElementById("trackerMessage").textContent =
+            "You have reached the 7-hour weekly limit.";
+        return;
+    }
+
+    earnedHours++;
+    updateTracker();
+}
+
+// USE AN HOUR
+
+function useHour() {
+    if (earnedHours - usedHours <= 0) {
+        document.getElementById("trackerMessage").textContent =
+            "You do not have any available gaming time.";
+        return;
+    }
+
+    usedHours++;
+    updateTracker();
+}
+
+// RESET WEEK
+
+function resetWeek() {
+    earnedHours = 0;
+    usedHours = 0;
+    updateTracker();
+}
+
+// CHECKLIST
+
+function updateChecklist() {
+    const checkboxes = document.querySelectorAll(
+        '#checklist input[type="checkbox"]'
+    );
+
+    const completed = [...checkboxes].filter(box => box.checked).length;
+    const total = checkboxes.length;
+
+    document.getElementById("checkCount").textContent =
+        `${completed} / ${total}`;
+
+    document.getElementById("checkProgress").style.width =
+        (completed / total * 100) + "%";
+}
+
+// COPY AGREEMENT
+
+async function copyAgreement() {
+    const agreement = `PERSONAL DEVELOPMENT PLAN
+
+CODING
+2 hours every day.
+14 hours each week.
+
+GAMING
+1 hour earned each day.
+7 hours maximum each week.
+Unused hours can be saved for another day within the same week.
+
+RESPONSIBILITIES
+Schoolwork and household responsibilities come first.
+Grades and responsibilities must stay on track.
+
+TRIAL
+We will test this arrangement for 30 days and review the results together.
+
+GOAL
+Create a balance between learning, responsibility, and recreation.`;
+
     const message = document.getElementById("copyMessage");
-    navigator.clipboard.writeText(agreement)
-        .then(() => message.textContent = "Agreement copied successfully.")
-        .catch(() => message.textContent = "Copy was unavailable. Please select and copy the agreement manually.");
+
+    try {
+        await navigator.clipboard.writeText(agreement);
+        message.textContent = "✓ Agreement copied successfully!";
+    } catch {
+        message.textContent =
+            "Copy is unavailable here. You can select and copy the agreement manually.";
+    }
 }
 
-// Scroll progress bar
-addEventListener("scroll", () => {
-    const max = document.documentElement.scrollHeight - innerHeight;
-    document.getElementById("scrollbar").style.width = (max > 0 ? scrollY / max * 100 : 0) + "%";
-}, { passive: true });
+// BUTTONS
 
-// Fade cards in as they scroll into view, and count up the big numbers
-function setupAnimations() {
-    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+document.getElementById("earnButton").addEventListener("click", earnHour);
+document.getElementById("useButton").addEventListener("click", useHour);
+document.getElementById("resetButton").addEventListener("click", resetWeek);
 
-    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
-        const number = entry.target.querySelector("[data-count]");
-        if (number) countUp(number);
-    }), { threshold: 0.1 });
+document.getElementById("printButton").addEventListener("click", () => {
+    window.print();
+});
 
-    document.querySelectorAll(".card, .section-heading").forEach((el, i) => {
-        el.classList.add("reveal");
-        el.style.transitionDelay = (i % 3) * 0.1 + "s";
-        observer.observe(el);
-    });
-}
+document.getElementById("copyButton").addEventListener("click", copyAgreement);
 
-function countUp(el) {
-    const target = Number(el.dataset.count);
-    const unit = el.textContent.split(" ")[1];
-    let start;
-    requestAnimationFrame(function step(time) {
-        start ??= time;
-        const progress = Math.min((time - start) / 900, 1);
-        el.textContent = Math.round(target * progress) + " " + unit;
-        if (progress < 1) requestAnimationFrame(step);
-    });
-}
+document.querySelectorAll('#checklist input[type="checkbox"]').forEach(box => {
+    box.addEventListener("change", updateChecklist);
+});
 
-const themeButton = document.getElementById("theme");
-function setTheme(dark) {
-    document.body.classList.toggle("dark", dark);
-    themeButton.textContent = dark ? "☀️" : "🌙";
-}
-themeButton.onclick = () => setTheme(!document.body.classList.contains("dark"));
-setTheme(matchMedia("(prefers-color-scheme: dark)").matches);
+// INITIALIZE
 
+buildSchedule();
 updateTracker();
-setupAnimations();
+updateChecklist();
