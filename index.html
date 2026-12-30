@@ -8,9 +8,12 @@
 </head>
 <body>
 <div id="scrollbar"></div>
-<header><div class="nav"><h2>Personal Development Plan</h2><span>2026 Proposal</span></div></header>
+<header><div class="nav"><h2>🎮 Code<b>&amp;</b>Play</h2>
+<nav><a href="#proposal">Schedule</a><a href="#why">Why</a><a href="#faq">Questions</a><a href="#agreement">Agreement</a></nav>
+<button class="secondary" id="theme" aria-label="Switch light or dark mode">🌙</button></div></header>
 <main>
 <section class="hero">
+<div class="ring" aria-label="2 hours coding for every 1 hour gaming"><div><strong>2 : 1</strong>code to play</div></div>
 <p class="eyebrow">A balanced approach</p>
 <h1>Learning, coding<br>and gaming</h1>
 <p>A practical weekly schedule that makes room for coding, schoolwork and gaming.</p>
@@ -18,28 +21,30 @@
 </section>
 <section class="stats"><div class="card"><span>Weekly coding</span><strong data-count="14">14 hours</strong><small>2 hours every day</small></div><div class="card"><span>Weekly gaming</span><strong data-count="7">7 hours</strong><small>1 hour earned per day</small></div><div class="card"><span>Trial period</span><strong data-count="30">30 days</strong><small>Review results together</small></div></section>
 <section class="section" id="proposal"><div class="section-heading"><p class="eyebrow">01 / The proposal</p><h2>A reasonable weekly schedule</h2><p>Two hours of coding daily, with one hour of gaming allowance earned each day.</p></div>
-<div class="card"><div id="schedule"></div></div></section>
-<section class="section"><div class="section-heading"><p class="eyebrow">02 / Flexibility</p><h2>Stackable gaming hours</h2><p>Unused time can be saved for another day instead of being lost.</p></div>
+<div class="card"><p id="weekText"></p><div id="schedule"></div></div></section>
+<section class="section"><div class="section-heading"><p class="eyebrow">02 / Flexibility</p><h2>Stackable gaming hours</h2><p>Tick a day in the schedule once the coding is done. Each one earns an hour, and unused hours carry over within the week.</p></div>
 <div class="card">
-<div class="balance"><div><span class="muted">Available gaming time</span><h2 id="balance">7 hours</h2></div><span class="pill">7-hour weekly cap</span></div>
+<div class="balance"><div><span class="muted">Available gaming time</span><h2 id="balance">0 hours</h2></div><span class="pill">7-hour weekly cap</span></div>
 <div class="progress"><div id="progress"></div></div>
 <p class="muted" id="balanceText">Your weekly allowance is ready.</p>
 <div class="controls">
-<button class="secondary" onclick="addTime(1)">+ Add earned hour</button>
 <button class="secondary" onclick="useTime(1)">Use 1 hour</button>
 <button class="secondary" onclick="resetTime()">Reset week</button>
 </div>
 <p class="hint">Demonstration tracker: this is a proposed allowance calculator, not an automatic timer. Hours are limited to 7 per week.</p>
 </div></section>
-<section class="section"><div class="section-heading"><p class="eyebrow">03 / The reasons</p><h2>Why this arrangement works</h2></div><div class="reason-grid"><div class="card"><h3>📚 Education first</h3><p>Fourteen hours of coding each week is a serious commitment to learning a useful skill.</p></div><div class="card"><h3>🔁 Consistency</h3><p>Daily coding creates a routine instead of relying on occasional long sessions.</p></div><div class="card"><h3>⚖️ Balance</h3><p>Gaming is a recreational activity. A reasonable allowance makes room for both work and relaxation.</p></div><div class="card"><h3>✅ Accountability</h3><p>Schoolwork, grades and household responsibilities remain priorities.</p></div><div class="card"><h3>🕒 Flexibility</h3><p>Stacking unused hours allows longer sessions on free days without increasing the weekly limit.</p></div><div class="card"><h3>📈 Measurable results</h3><p>A 30-day trial gives us real results to review before making a long-term decision.</p></div></div></section>
+<section class="section" id="why"><div class="section-heading"><p class="eyebrow">03 / The reasons</p><h2>Why this arrangement works</h2></div><div class="reason-grid"><div class="card"><h3>📚 Education first</h3><p>Fourteen hours of coding each week is a serious commitment to learning a useful skill.</p></div><div class="card"><h3>🔁 Consistency</h3><p>Daily coding creates a routine instead of relying on occasional long sessions.</p></div><div class="card"><h3>⚖️ Balance</h3><p>Gaming is a recreational activity. A reasonable allowance makes room for both work and relaxation.</p></div><div class="card"><h3>✅ Accountability</h3><p>Schoolwork, grades and household responsibilities remain priorities.</p></div><div class="card"><h3>🕒 Flexibility</h3><p>Stacking unused hours allows longer sessions on free days without increasing the weekly limit.</p></div><div class="card"><h3>📈 Measurable results</h3><p>A 30-day trial gives us real results to review before making a long-term decision.</p></div></div></section>
 <section class="section"><div class="section-heading"><p class="eyebrow">04 / Comparison</p><h2>Two possible arrangements</h2></div>
 <div class="card table-wrap"><table><thead><tr><th>Category</th><th>Current arrangement</th><th>Suggested compromise</th></tr></thead><tbody><tr><td>Coding</td><td>2 hours on weekends</td><td>2 hours daily</td></tr><tr><td>Gaming</td><td>1 hour per week</td><td>1 hour per day</td></tr><tr><td>Weekly coding</td><td>4 hours</td><td>14 hours</td></tr><tr><td>Weekly gaming</td><td>1 hour</td><td>7 hours</td></tr><tr><td>Saved gaming time</td><td>Not included</td><td>Yes, within weekly limit</td></tr></tbody></table></div></section>
+<section class="section" id="faq"><div class="section-heading"><h2>Questions you might ask</h2></div><details class='card'><summary>What if schoolwork isn't done?</summary><p>Schoolwork comes first. Gaming waits until it is finished.</p></details><details class='card'><summary>What if I miss a day of coding?</summary><p>No coding means no gaming hour earned for that day.</p></details><details class='card'><summary>What if grades slip?</summary><p>We pause and talk about it, without waiting for the 30 days to end.</p></details><details class='card'><summary>Does saved time add extra hours?</summary><p>No. The weekly limit stays at 7 hours.</p></details></section>
 <section class="section" id="agreement"><div class="section-heading"><p class="eyebrow">05 / Accountability</p><h2>The 30-day trial</h2><p>A trial gives both sides a chance to see whether the schedule works.</p></div>
 <div class="card"><label><input type="checkbox"> I will complete my schoolwork first.</label><label><input type="checkbox"> I will dedicate 2 hours daily to coding.</label><label><input type="checkbox"> I will stay within my 7-hour weekly gaming limit.</label><label><input type="checkbox"> I will keep my grades and responsibilities on track.</label><label><input type="checkbox"> We will review the arrangement after 30 days.</label>
+<div class="sign"><span>My signature</span><span>Parent / guardian signature</span></div>
 <div class="agreement-actions"><button onclick="window.print()">Print proposal</button> <button class="secondary" onclick="copyProposal()">Copy agreement</button></div>
 <p id="copyMessage" class="muted"></p></div></section>
 <footer><h2>A balanced plan. Measurable results.</h2><p>This is a proposal for discussion, not a demand.</p><p>Prepared for family discussion · December 2026</p></footer>
 </main>
+<div id="toast" role="status"></div>
 <script src="game.js"></script>
 </body>
 </html>
