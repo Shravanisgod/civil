@@ -1,182 +1,45 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gaming & Coding Proposal</title>
+<title>Gaming &amp; Coding Proposal</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<header>
-    <div class="nav">
-        <h2>Personal Development Plan</h2>
-        <span>2026 PROPOSAL</span>
-    </div>
-</header>
-
+<div id="scrollbar"></div>
+<header><div class="nav"><h2>Personal Development Plan</h2><span>2026 Proposal</span></div></header>
 <main>
-    <section class="hero">
-        <p class="eyebrow">A BALANCED APPROACH</p>
-        <h1>Learning, coding<br>and gaming</h1>
-        <p>A practical weekly schedule that makes room for coding, schoolwork and gaming.</p>
-        <button onclick="document.getElementById('proposal').scrollIntoView({behavior:'smooth'})">
-            View my proposal
-        </button>
-    </section>
-
-    <section class="stats">
-        <div class="card">
-            <span>Weekly coding</span>
-            <strong>14 hours</strong>
-            <small>2 hours every day</small>
-        </div>
-        <div class="card">
-            <span>Weekly gaming</span>
-            <strong>7 hours</strong>
-            <small>1 hour earned per day</small>
-        </div>
-        <div class="card">
-            <span>Trial period</span>
-            <strong>30 days</strong>
-            <small>Review results together</small>
-        </div>
-    </section>
-
-    <section class="section" id="proposal">
-        <div class="section-heading">
-            <p class="eyebrow">01 / THE PROPOSAL</p>
-            <h2>A reasonable weekly schedule</h2>
-            <p>Two hours of coding daily, with one hour of gaming allowance earned each day.</p>
-        </div>
-
-        <div class="card">
-            <div class="schedule" id="schedule"></div>
-        </div>
-    </section>
-
-    <section class="section">
-        <div class="section-heading">
-            <p class="eyebrow">02 / FLEXIBILITY</p>
-            <h2>Stackable gaming hours</h2>
-            <p>Unused time can be saved for another day instead of being lost.</p>
-        </div>
-
-        <div class="card">
-            <div class="balance">
-                <div>
-                    <span class="muted">Available gaming time</span>
-                    <h2 id="balance">7 hours</h2>
-                </div>
-                <span class="pill">7-hour weekly cap</span>
-            </div>
-
-            <div class="progress">
-                <div id="progress"></div>
-            </div>
-
-            <p class="muted" id="balanceText">Your weekly allowance is ready.</p>
-
-            <div class="controls">
-                <button class="secondary" onclick="addTime(1)">+ Add earned hour</button>
-                <button class="secondary" onclick="useTime(1)">Use 1 hour</button>
-                <button class="secondary" onclick="resetTime()">Reset week</button>
-            </div>
-
-            <p class="hint">Demonstration tracker: this is a proposed allowance calculator, not an automatic timer. Hours are limited to 7 per week.</p>
-        </div>
-    </section>
-
-    <section class="section">
-        <div class="section-heading">
-            <p class="eyebrow">03 / THE REASONS</p>
-            <h2>Why this arrangement works</h2>
-        </div>
-
-        <div class="reason-grid">
-            <div class="card">
-                <h3>01. Education first</h3>
-                <p>Fourteen hours of coding each week is a serious commitment to learning a useful skill.</p>
-            </div>
-            <div class="card">
-                <h3>02. Consistency</h3>
-                <p>Daily coding creates a routine instead of relying on occasional long sessions.</p>
-            </div>
-            <div class="card">
-                <h3>03. Balance</h3>
-                <p>Gaming is a recreational activity. A reasonable allowance makes room for both work and relaxation.</p>
-            </div>
-            <div class="card">
-                <h3>04. Accountability</h3>
-                <p>Schoolwork, grades and household responsibilities remain priorities.</p>
-            </div>
-            <div class="card">
-                <h3>05. Flexibility</h3>
-                <p>Stacking unused hours allows longer sessions on free days without increasing the weekly limit.</p>
-            </div>
-            <div class="card">
-                <h3>06. Measurable results</h3>
-                <p>A 30-day trial gives us real results to review before making a long-term decision.</p>
-            </div>
-        </div>
-    </section>
-
-    <section class="section">
-        <div class="section-heading">
-            <p class="eyebrow">04 / COMPARISON</p>
-            <h2>Two possible arrangements</h2>
-        </div>
-
-        <div class="card table-wrap">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Category</th>
-                        <th>Current proposal</th>
-                        <th>Suggested compromise</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr><td>Coding</td><td>2 hours on weekends</td><td>2 hours daily</td></tr>
-                    <tr><td>Gaming</td><td>1 hour per week</td><td>1 hour per day</td></tr>
-                    <tr><td>Weekly coding</td><td>4 hours</td><td>14 hours</td></tr>
-                    <tr><td>Weekly gaming</td><td>1 hour</td><td>7 hours</td></tr>
-                    <tr><td>Saved gaming time</td><td>Not included</td><td>Yes, within weekly limit</td></tr>
-                </tbody>
-            </table>
-        </div>
-    </section>
-
-    <section class="section" id="agreement">
-        <div class="section-heading">
-            <p class="eyebrow">05 / ACCOUNTABILITY</p>
-            <h2>The 30-day trial</h2>
-            <p>A trial gives both sides a chance to see whether the schedule works.</p>
-        </div>
-
-        <div class="card">
-            <label><input type="checkbox"> I will complete my schoolwork first.</label>
-            <label><input type="checkbox"> I will dedicate 2 hours daily to coding.</label>
-            <label><input type="checkbox"> I will stay within my 7-hour weekly gaming limit.</label>
-            <label><input type="checkbox"> I will keep my grades and responsibilities on track.</label>
-            <label><input type="checkbox"> We will review the arrangement after 30 days.</label>
-
-            <div class="agreement-actions">
-                <button onclick="window.print()">Print proposal</button>
-                <button class="secondary" onclick="copyProposal()">Copy agreement</button>
-            </div>
-            <p id="copyMessage" class="muted"></p>
-        </div>
-    </section>
-
-    <footer>
-        <h2>A balanced plan. Measurable results.</h2>
-        <p>This is a proposal for discussion, not a demand.</p>
-        <p>Prepared for family discussion · December 2026</p>
-    </footer>
+<section class="hero">
+<p class="eyebrow">A balanced approach</p>
+<h1>Learning, coding<br>and gaming</h1>
+<p>A practical weekly schedule that makes room for coding, schoolwork and gaming.</p>
+<button onclick="document.getElementById('proposal').scrollIntoView({behavior:'smooth'})">View my proposal</button>
+</section>
+<section class="stats"><div class="card"><span>Weekly coding</span><strong data-count="14">14 hours</strong><small>2 hours every day</small></div><div class="card"><span>Weekly gaming</span><strong data-count="7">7 hours</strong><small>1 hour earned per day</small></div><div class="card"><span>Trial period</span><strong data-count="30">30 days</strong><small>Review results together</small></div></section>
+<section class="section" id="proposal"><div class="section-heading"><p class="eyebrow">01 / The proposal</p><h2>A reasonable weekly schedule</h2><p>Two hours of coding daily, with one hour of gaming allowance earned each day.</p></div>
+<div class="card"><div id="schedule"></div></div></section>
+<section class="section"><div class="section-heading"><p class="eyebrow">02 / Flexibility</p><h2>Stackable gaming hours</h2><p>Unused time can be saved for another day instead of being lost.</p></div>
+<div class="card">
+<div class="balance"><div><span class="muted">Available gaming time</span><h2 id="balance">7 hours</h2></div><span class="pill">7-hour weekly cap</span></div>
+<div class="progress"><div id="progress"></div></div>
+<p class="muted" id="balanceText">Your weekly allowance is ready.</p>
+<div class="controls">
+<button class="secondary" onclick="addTime(1)">+ Add earned hour</button>
+<button class="secondary" onclick="useTime(1)">Use 1 hour</button>
+<button class="secondary" onclick="resetTime()">Reset week</button>
+</div>
+<p class="hint">Demonstration tracker: this is a proposed allowance calculator, not an automatic timer. Hours are limited to 7 per week.</p>
+</div></section>
+<section class="section"><div class="section-heading"><p class="eyebrow">03 / The reasons</p><h2>Why this arrangement works</h2></div><div class="reason-grid"><div class="card"><h3>📚 Education first</h3><p>Fourteen hours of coding each week is a serious commitment to learning a useful skill.</p></div><div class="card"><h3>🔁 Consistency</h3><p>Daily coding creates a routine instead of relying on occasional long sessions.</p></div><div class="card"><h3>⚖️ Balance</h3><p>Gaming is a recreational activity. A reasonable allowance makes room for both work and relaxation.</p></div><div class="card"><h3>✅ Accountability</h3><p>Schoolwork, grades and household responsibilities remain priorities.</p></div><div class="card"><h3>🕒 Flexibility</h3><p>Stacking unused hours allows longer sessions on free days without increasing the weekly limit.</p></div><div class="card"><h3>📈 Measurable results</h3><p>A 30-day trial gives us real results to review before making a long-term decision.</p></div></div></section>
+<section class="section"><div class="section-heading"><p class="eyebrow">04 / Comparison</p><h2>Two possible arrangements</h2></div>
+<div class="card table-wrap"><table><thead><tr><th>Category</th><th>Current arrangement</th><th>Suggested compromise</th></tr></thead><tbody><tr><td>Coding</td><td>2 hours on weekends</td><td>2 hours daily</td></tr><tr><td>Gaming</td><td>1 hour per week</td><td>1 hour per day</td></tr><tr><td>Weekly coding</td><td>4 hours</td><td>14 hours</td></tr><tr><td>Weekly gaming</td><td>1 hour</td><td>7 hours</td></tr><tr><td>Saved gaming time</td><td>Not included</td><td>Yes, within weekly limit</td></tr></tbody></table></div></section>
+<section class="section" id="agreement"><div class="section-heading"><p class="eyebrow">05 / Accountability</p><h2>The 30-day trial</h2><p>A trial gives both sides a chance to see whether the schedule works.</p></div>
+<div class="card"><label><input type="checkbox"> I will complete my schoolwork first.</label><label><input type="checkbox"> I will dedicate 2 hours daily to coding.</label><label><input type="checkbox"> I will stay within my 7-hour weekly gaming limit.</label><label><input type="checkbox"> I will keep my grades and responsibilities on track.</label><label><input type="checkbox"> We will review the arrangement after 30 days.</label>
+<div class="agreement-actions"><button onclick="window.print()">Print proposal</button> <button class="secondary" onclick="copyProposal()">Copy agreement</button></div>
+<p id="copyMessage" class="muted"></p></div></section>
+<footer><h2>A balanced plan. Measurable results.</h2><p>This is a proposal for discussion, not a demand.</p><p>Prepared for family discussion · December 2026</p></footer>
 </main>
-
 <script src="game.js"></script>
 </body>
 </html>
