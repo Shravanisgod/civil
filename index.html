@@ -23,12 +23,20 @@
       </tr>
     </table>
     <button id="button" onclick="button();">Button!!</button>
+    <hr>
+    <buttton id="button1" onclick="button();">This is button two</buttton>
     <script>
       function button(){
         var num1= Number(prompt("Enter a number"));
         var num2= Number(prompt("Enter a second number"));
         var total= num1*num2;
         alert("Those two numbers multiplied together is equal to " +total);
+      }
+      function button1(){
+        var a= Number(prompt("Enter the a value in your triangle"));
+        var b= Number(prompt("Enter the b value in your triangle"));
+        var c= a**2+b**2;
+        alert("The value of your hypoteneuse would be " + Math.sqrt(c))
       }
     </script>
   </body>
