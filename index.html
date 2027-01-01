@@ -22,13 +22,14 @@
         <td>To make it even, I will add one more column but that's it. NO MORE!</td>
       </tr>
     </table>
-    <button id="button" onclick="button">Button!</button>
+    <button id="button" onclick="button();">Button!!</button>
     <script>
       function button(){
-        var num1= prompt("Enter a number");
-        var num2= prompt("Enter a second number");
+        var num1= Number(prompt("Enter a number"));
+        var num2= Number(prompt("Enter a second number"));
         var total= num1+num2;
-        alert("Those two numbers added together is equal to " total);
+        alert("Those two numbers added together is equal to " +total);
+      }
     </script>
   </body>
 </html>
